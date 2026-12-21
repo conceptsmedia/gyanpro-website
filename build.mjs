@@ -103,11 +103,9 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
 // rebase url(/...) inside CSS too
-for (const dir of ['assets/css']) {
-  for (const f of fs.readdirSync(path.join(OUT, dir))) {
-    const p = path.join(OUT, dir, f);
-    if (BASE !== '/') fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/url\(\/(?!\/)/g, `url(${BASE}`).replace(/url\("\/(?!\/)/g, `url("${BASE}`));
-  }
+const cssFiles = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? cssFiles(path.join(d, e.name)) : e.name.endsWith('.css') ? [path.join(d, e.name)] : []);
+if (BASE !== '/') for (const p of cssFiles(path.join(OUT, 'assets/css'))) {
+  fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/url\(\/(?!\/)/g, `url(${BASE}`).replace(/url\("\/(?!\/)/g, `url("${BASE}`).replace(/url\('\/(?!\/)/g, `url('${BASE}`));
 }
 
 const pages = [];
