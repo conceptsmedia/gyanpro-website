@@ -202,7 +202,7 @@
 
 /* Text-heavy blocks become cards */
 .v3 .insight{background:#fff;border:2px solid #efe8d9;border-radius:var(--r);padding:34px 36px;position:relative;box-shadow:0 10px 0 -4px var(--sky-l)}
-.v3 .insight>h2:before{content:"💡";display:block;width:52px;height:52px;border-radius:16px;background:var(--sun-l);display:grid;place-items:center;font-size:1.6rem;margin-bottom:14px}
+.v3 .insight>h2:before{content:"💡";position:static;display:block;width:52px;height:52px;border-radius:16px;background:var(--sun-l);display:grid;place-items:center;font-size:1.6rem;margin-bottom:14px}
 .v3 .insight>div>p:first-child:first-letter{font:600 2.6em/.9 var(--display);float:left;margin:4px 8px 0 0;color:var(--coral)}
 .story .rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 .story .rows .piece{display:block;border:2px solid #efe8d9;border-top:6px solid var(--sky);border-radius:var(--r);padding:24px;background:#fff;margin:0}
@@ -231,3 +231,6 @@
 .v3 .insight>h2:before{display:grid}
 .v3 .insight .chips{margin:14px 0}
 .sk-journey h3,.sk-loop h3,.sk-bins h3,.iconcards h3{font-weight:600}
+
+/* QA 21 Dec: the 💡 tile sits above the question, so the heading needs no left indent for it */
+.v3 .insight>h2{padding-left:24px}

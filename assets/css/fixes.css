@@ -1,0 +1,52 @@
+/* Alignment fixes from the full-site desktop + phone QA pass (21 Dec 2026).
+   Loaded after every other stylesheet so these rules win without !important where possible. */
+
+/* Links inside running text stay inline instead of jumping to their own line */
+p .textlink,.lead .textlink,li .textlink{display:inline}
+
+/* Staggered card ladders read as misaligned: line every card up on the same left edge */
+.co-ladder>div:nth-child(n),.co-story .beats>div:nth-child(n):not(.more){margin-left:0}
+.co-story .more{padding-left:0}
+
+/* Breathing room between a heading and the card grid / numbered steps under it */
+.steps{margin-top:38px}
+.letters{margin-top:24px}
+.essay .chips+h3,.insight .chips+h3{margin-top:24px}
+
+/* Contact: form card and the navy contact card start on the same line; note + FAQ align to the page edge */
+.contact>form,.contact>aside{margin-top:0}
+.page57 .wrap.narrow{max-width:none}
+
+/* Odd card out on two-column stat grids spans the row instead of leaving a hole */
+@media(max-width:760px){
+  .statgrid>div:last-child:nth-child(odd){grid-column:1/-1}
+  .statgrid b{font-size:clamp(1.7rem,7.4vw,2.2rem);white-space:nowrap}
+}
+
+@media(max-width:760px){
+  /* The 🤔 / 🧪 badge sat on top of the note text on phones */
+  .note:after{display:none!important}
+  .note{padding-right:22px!important}
+  /* Blog feature card: text lines up with the photo above it */
+  .postgrid a.feature .body{padding:22px 20px 24px}
+}
+
+@media(max-width:700px){
+  /* Mascots float beside the heading instead of taking a row of their own */
+  .howwework .mascot,.co-sec>.mascot:has(+.co-head.center),.v3 .insight>.es-m,.essay>.wrap>.es-m{display:none!important}
+  main .co-story .lead-col .mascot{position:absolute!important;right:14px;top:14px;width:84px!important;margin:0!important;float:none}
+  .howwework{padding:56px 0}
+  .howwework:before{width:180px;height:180px;right:-70px;top:-70px}
+  /* Thinking-loop chips: one per line with a down arrow, instead of arrows dangling at line ends */
+  .co-loop{flex-direction:column;gap:6px}
+  .co-loop i{transform:rotate(90deg);line-height:1}
+}
+
+@media(max-width:620px){
+  /* Kaushal Bodh 3 × 3 = 9 equation stacks vertically on phones */
+  .sk-equation{flex-direction:column;gap:2px}
+  .sk-equation .op{margin:0}
+}
+
+/* Less dead space between a tinted essay band and the section that follows it */
+.essay+.wrap.bottom{padding-top:16px}
