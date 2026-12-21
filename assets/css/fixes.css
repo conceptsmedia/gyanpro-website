@@ -50,3 +50,18 @@ p .textlink,.lead .textlink,li .textlink{display:inline}
 
 /* Less dead space between a tinted essay band and the section that follows it */
 .essay+.wrap.bottom{padding-top:16px}
+
+/* Story pages: intro photo + text no longer butt into the bottom of the hero */
+.story .contents>.spread:first-child{padding-top:34px}
+
+@media(max-width:700px){
+  /* Essay mascot under the heading left a blank row on phones */
+  .essay .essay-mascot{display:none}
+}
+
+/* Impact & Reach: hero is now light, so its intro text can't stay white */
+.metrics .opening p,.metrics .opening .lead{color:#485170}
+.metrics .opening small{color:var(--coral,#ee5a3c)}
+/* Robotics hero is light now: intro text and photo caption were white on white */
+.page25 .opening p,.page25 .opening .duo span{color:#485170}
+.page25 .opening small{color:var(--coral,#ee5a3c)}
