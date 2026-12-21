@@ -243,3 +243,51 @@ main{overflow-x:clip}
 .post .diagram svg{width:100%;height:auto;display:block}
 .post .diagram figcaption{font-size:.9rem;color:var(--muted);margin-top:8px;text-align:center}
 @media(max-width:900px){.essay .essay-mascot{width:110px}}
+
+/* "Think it through" story: replaces the lone yellow note box */
+.co-story{container-type:inline-size;position:relative;margin:56px 0;border-radius:32px;padding:clamp(24px,4vw,44px);background:var(--sun-l);overflow:hidden;isolation:isolate}
+.co-story[data-tone=sky]{background:var(--sky-l)}.co-story[data-tone=mint]{background:var(--mint-l)}.co-story[data-tone=grape]{background:var(--grape-l)}
+.co-story:before{content:"";position:absolute;z-index:-1;width:300px;height:300px;border-radius:50%;border:3px dashed #17204d22;right:-90px;top:-120px}
+.co-story>.lead-col,.co-story>.beats{min-width:0}
+.co-story .kicker{display:inline-block;background:#fff;border-radius:100px;padding:6px 14px;font:600 .85rem var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin-bottom:14px}
+.co-story h2{font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.15}
+.co-story .lead-col .mascot{display:block;width:150px;margin-top:18px}
+.co-story .lead-col .chips{margin-top:16px}
+.co-story .beats{display:grid;gap:14px;margin-top:24px;counter-reset:b}
+.co-story .beats>div:not(.more){position:relative;background:#fff;border-radius:20px;padding:18px 20px 18px 66px;box-shadow:0 6px 0 #17204d10;transition:transform .25s,box-shadow .25s}
+.co-story .beats>div:not(.more):hover{transform:translateX(6px);box-shadow:0 8px 0 #17204d18}
+.co-story .beats>div:nth-child(2):not(.more){margin-left:4%}.co-story .beats>div:nth-child(3):not(.more){margin-left:8%}
+.co-story .n{position:absolute;left:18px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--coral);color:#fff;font:600 1rem/34px var(--display);text-align:center}
+.co-story .beats>div:nth-child(2) .n{background:var(--sky)}.co-story .beats>div:nth-child(3) .n{background:var(--mint)}
+.co-story .beats p{margin:0;font-size:1rem;line-height:1.65}
+.co-story .more{padding-left:8%}
+.co-story{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.contents>.co-story,.wrap>.co-story,.bottom>.co-story,.co-story.wide{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}}
+@media(max-width:700px){.co-story .lead-col .mascot{width:100px;position:absolute;right:14px;top:14px}.co-story .beats>div:nth-child(n):not(.more){margin-left:0}.co-story h2{padding-right:90px}}
+
+/* CSR proposal sheets */
+.co-proposal{margin:64px 0}
+.co-proposal .sheets{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px}
+.co-proposal .sheet{position:relative;background:#fff;border-radius:24px;border:2px solid #efe8d9;padding:44px 28px 28px;box-shadow:var(--shadow)}
+.co-proposal .sheet:nth-child(1){transform:rotate(-.6deg)}.co-proposal .sheet:nth-child(2){transform:rotate(.5deg);background:var(--navy);border-color:var(--navy)}
+.co-proposal .tab{position:absolute;top:-16px;left:24px;background:var(--sun);color:var(--ink);font:600 .95rem var(--display);padding:7px 16px;border-radius:12px}
+.co-proposal ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.co-proposal ul li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}
+.co-proposal ul li>span{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:var(--sky-l)}
+.co-proposal ul li:nth-child(2)>span{background:var(--sun-l)}.co-proposal ul li:nth-child(3)>span{background:var(--mint-l)}.co-proposal ul li:nth-child(4)>span{background:var(--grape-l)}
+.co-proposal li b{font:600 1.1rem var(--display)}
+.co-proposal li p{font-size:.95rem;margin-top:2px}
+.co-proposal ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.co-proposal ol li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#ffffff14;border:2px solid #ffffff26;border-radius:16px;padding:14px 16px;color:#fff}
+.co-proposal ol b{color:var(--sun)}
+.co-proposal ol i{border:0;width:auto;height:auto;transform:none;margin:0;font-style:normal;color:var(--sun)}
+.co-proposal .sep{color:#d9defa;margin:18px 0}
+.co-proposal .sep em{font-style:normal;color:#fff;border-bottom:3px solid var(--coral)}
+.co-proposal .btn{background:var(--sun);color:var(--ink);box-shadow:0 4px 0 #d99c11}
+@media(max-width:900px){.co-proposal .sheets{grid-template-columns:1fr}.co-proposal .sheet:nth-child(n){transform:none}}
+
+.co-proposal ol li span{color:#fff}
+/* Assessment workbook: study types as cards */
+.workbook .piece{background:#fff;border:2px solid #efe8d9;border-left:6px solid var(--coral);border-radius:0 20px 20px 0;padding:18px 22px;margin-top:14px}
+.workbook .piece:nth-of-type(2){border-left-color:var(--sky)}.workbook .piece:nth-of-type(3){border-left-color:var(--mint)}.workbook .piece:nth-of-type(4){border-left-color:var(--grape)}.workbook .piece:nth-of-type(5){border-left-color:var(--sun)}
+.workbook .piece h2{font-size:1.25rem;margin-bottom:6px}
