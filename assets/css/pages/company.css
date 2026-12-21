@@ -238,3 +238,8 @@ main{overflow-x:clip}
 .magazine .opening .wrap{position:relative}
 .opener-mascot{position:absolute;right:2%;bottom:-20px;width:190px}
 @media(max-width:900px){.co-sec>.mascot,.co-band>.mascot,.opener-mascot{display:none}.post .post-mascot{width:110px;margin:0 0 6px 12px}}
+.essay .essay-mascot{display:block;width:150px;margin-top:18px}
+.post .diagram{margin:30px 0;background:#fff;border:2px solid #efe8d9;border-radius:var(--r);padding:18px}
+.post .diagram svg{width:100%;height:auto;display:block}
+.post .diagram figcaption{font-size:.9rem;color:var(--muted);margin-top:8px;text-align:center}
+@media(max-width:900px){.essay .essay-mascot{width:110px}}
