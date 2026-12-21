@@ -10,7 +10,7 @@ p .textlink,.lead .textlink,li .textlink{display:inline}
 
 /* Breathing room between a heading and the card grid / numbered steps under it */
 .steps{margin-top:38px}
-.letters{margin-top:24px}
+main h2+.letters{margin-top:24px!important}
 .essay .chips+h3,.insight .chips+h3{margin-top:24px}
 
 /* Contact: form card and the navy contact card start on the same line; note + FAQ align to the page edge */
@@ -65,3 +65,32 @@ p .textlink,.lead .textlink,li .textlink{display:inline}
 /* Robotics hero is light now: intro text and photo caption were white on white */
 .page25 .opening p,.page25 .opening .duo span{color:#485170}
 .page25 .opening small{color:var(--coral,#ee5a3c)}
+
+/* Centred heroes: keep the intro text narrow enough to stay clear of the corner doodles */
+.directory .opening .lead,.catalog .opening .lead,.picker .opening .lead,.blueprint .opening .lead,.directory .opening p,.catalog .opening p,.picker .opening p,.blueprint .opening p{max-width:680px;margin-left:auto;margin-right:auto}
+
+/* Section that follows the blue "four steps" band: one gap, not two stacked */
+.labprocess+.wrap.bottom>.insight:first-child,.labprocess+.wrap.bottom>section:first-child{margin-top:0}
+
+/* Labs bubble chart on phones: small bubbles had labels spilling past the circle */
+@media(max-width:760px){
+  .bubbles a{width:max(104px,calc(var(--d)*.72));height:max(104px,calc(var(--d)*.72));padding:8px}
+  .bubbles span{font-size:.68rem;line-height:1.15;max-width:84%}
+}
+
+/* Stacked two-column grids on phones/tablets: a % row gap isn't counted in the height, so the next section ran into the list */
+@media(max-width:900px){.pair,.intro>.wrap,.article,.reader,.route,.spot,.skyline>.wrap,.kitstrip,.fieldnews,.outline,.skillroutes,.slide .wrap,.co-split,.co-kit,.ps-hero-grid,.ps-kit,.ps-5e,.show-hero .wrap,.sky-grid,.duo,.spread,.product,.shelfrow,.readergrid,.specgrid,.columns,.essay>.wrap,.plates,.blueprints,.gridtool{row-gap:28px}}
+
+/* Section mascots (desktop) sat over the first row of cards: smaller and lifted beside the heading */
+@media(min-width:761px){
+  .lm{top:-74px;width:min(140px,20vw)}
+  .co-sec>.mascot,.co-band>.mascot{top:-58px;width:130px}
+}
+/* Mascot with no heading next to it had nowhere to sit except on top of content */
+.co-sec>.mascot:not(:has(+.co-head)){display:none!important}
+
+/* Kaushal Bodh assessment donut: legend was cut off inside the narrow card, so stack ring over legend */
+.sk-donut{grid-template-columns:1fr;justify-items:center;gap:16px}
+.sk-donut ul{width:100%;max-width:280px}
+/* The donut shared its class name with a faded decorative ring in theme.css, which pushed it up over the text */
+.sk-donut .ring{opacity:1;border:0;left:auto;bottom:auto;height:auto;position:relative}
