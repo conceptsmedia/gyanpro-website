@@ -12,7 +12,7 @@ for (const f of walk(OUT)) {
     + (main.match(/<(img|svg|table|video|iframe)\b/g) || []).length;
   // longest run of consecutive <p> text without a visual between
   let run = 0, maxRun = 0;
-  for (const t of main.split(/(<[^>]+>)/)) {
+  for (const t of main.replace(/<table[\s\S]*?<\/table>/g, '<table></table>').split(/(<[^>]+>)/)) {
     if (/^<(img|svg|table|video|iframe)\b/.test(t) || /class="[^"]*\b(photo|steps|statgrid|iconcards|chips|matrix|mascot|zoom|shelf|paths|cards|tabs|postgrid|timeline|compare|gallery|sk-[a-z]+)\b/.test(t) || /\bdata-visual\b/.test(t)) { run = 0; continue; }
     if (!t.startsWith('<')) { run += t.trim() ? t.trim().split(/\s+/).length : 0; maxRun = Math.max(maxRun, run); }
   }
