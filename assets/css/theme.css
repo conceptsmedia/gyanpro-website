@@ -494,3 +494,4 @@ dialog.vplayer button{position:absolute;top:-48px;right:0;width:40px;height:40px
 .note:after{content:"🤔";display:grid;place-items:center;font-size:clamp(2rem,5vw,4.4rem);background:#fff;width:clamp(0px,13%,150px);border:4px dashed var(--sun);box-shadow:6px 6px 0 #ffd76e;animation:bob 4s ease-in-out infinite}
 .note:nth-of-type(2n):after{content:"🧪"}
 .pausenote:after{content:"⏸️"}
+.howwework .steps:before,.labprocess .steps:after{display:none!important}
