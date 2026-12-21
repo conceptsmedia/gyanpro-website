@@ -58,6 +58,11 @@ function crumbsLd(main) {
   return { '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name.replace(/<[^>]+>/g, ''), ...(it.url ? { item: SITE_URL + it.url } : {}) })) };
 }
 
+// Shared visual upgrade: runs of plain "piece" text blocks become a card grid.
+function enhance(main) {
+  return main.replace(/(?:<section class="piece">(?:(?!<\/section>)[\s\S])*<\/section>\s*){2,}/g, run => `<div class="piecegrid" data-visual>${run}</div>`);
+}
+
 function layout(route, meta, main) {
   const url = SITE_URL + route;
   const title = meta.title || 'GyanPro';
@@ -115,7 +120,7 @@ for (const file of walk(SRC)) {
   const raw = fs.readFileSync(file, 'utf8');
   const mm = raw.match(/^<!--meta ([\s\S]*?) -->\n?/);
   const meta = mm ? JSON.parse(mm[1]) : {};
-  const main = mm ? raw.slice(mm[0].length) : raw;
+  const main = enhance(mm ? raw.slice(mm[0].length) : raw);
   const html = rebase(layout(route, meta, main));
   const dest = path.join(OUT, rel, 'index.html');
   fs.mkdirSync(path.dirname(dest), { recursive: true });
