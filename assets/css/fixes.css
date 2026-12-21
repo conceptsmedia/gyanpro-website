@@ -126,3 +126,10 @@ main h2+.letters{margin-top:24px!important}
 @media (max-width:520px){.hilite{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hilite span{padding:10px;gap:8px;font-size:.92rem;overflow-wrap:anywhere;min-width:0}.hilite i{width:34px;height:34px;font-size:1.15rem}}
 /* Floor-area calculator: Length and Width boxes sat at different heights */
 .sizes{align-items:end}.sizes label{display:flex;flex-direction:column;justify-content:flex-end;gap:8px}.sizes input{margin-top:0}
+/* Consistent breathing room between the page hero and the first block (several pages started flush against the hero) */
+main .opening+.wrap.contents{padding-top:48px!important}
+main .opening+.wrap.contents>:first-child:not(.mascot){margin-top:0!important}
+@media (max-width:700px){main .opening+.wrap.contents{padding-top:30px!important}}
+/* Case-study headings: six items in five columns left one orphan */
+@media (min-width:901px){.co-template{grid-template-columns:repeat(3,1fr)!important}}
+main .opening+.wrap.contents>.spread:first-child{padding-top:0!important}
