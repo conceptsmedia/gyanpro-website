@@ -498,3 +498,8 @@ dialog.vplayer button{position:absolute;top:-48px;right:0;width:40px;height:40px
 /* Amateur Scientist kit box: show the whole rectangular box, never a circle crop */
 .art img[src*="kit.png"]{object-fit:contain!important;border-radius:14px!important;height:auto!important;aspect-ratio:665/510;background:transparent;filter:drop-shadow(0 22px 30px #1b246333);transform:rotate(-3deg);animation:float 6s ease-in-out infinite}
 .art:has(img[src*="kit.png"]):before,.art:has(img[src*="kit.png"]):after{border-radius:32px!important;transform:rotate(3deg)}
+/* piecegrid: robust inside any parent layout (.rows etc.) */
+.piecegrid>section.piece.piece{padding:22px 24px 24px!important;grid-template-columns:none!important}
+.piecegrid>section.piece.piece>h2{margin:0 0 12px!important;padding-left:58px;min-height:44px;display:flex;align-items:center;grid-row:auto!important}
+.piecegrid>section.piece.piece>p{grid-column:auto!important;margin:10px 0 0!important}
+.piecegrid>section.piece.piece:before{top:22px}
