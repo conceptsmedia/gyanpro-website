@@ -18,6 +18,11 @@ The build prints any internal links that point to pages that do not exist yet.
   is a Netlify form named `enquiry`. After the first deploy, add the notification email under
   Netlify → Site configuration → Forms → Form notifications. On the GitHub preview, the form shows a notice instead of sending.
 
+## A2 Hosting build with the content admin
+
+`node tools/build-a2.mjs` builds `dist-a2/`: the same static site plus a PHP admin at `/admin/` for blog posts,
+homepage announcement slides and case studies. See [server/cms/README.md](server/cms/README.md) for upload steps and login.
+
 ## Structure
 
 ```

@@ -3,8 +3,11 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Hero slideshow
+  // With data-cms, cms.js first adds admin announcement slides, then calls window.gpHeroStart().
   const hero = document.querySelector('.hero-slides');
-  if (hero) {
+  const startHero = () => {
+    if (!hero || hero.dataset.started) return;
+    hero.dataset.started = '1';
     const slides = [...hero.querySelectorAll('.slide')], dots = [...hero.querySelectorAll('.dots button')];
     let i = 0, timer = null, paused = reduce;
     const show = n => {
@@ -28,7 +31,8 @@
     hero.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
     hero.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) { show(i + (dx < 0 ? 1 : -1)); play(); } x0 = null; });
     show(0); setPause(reduce);
-  }
+  };
+  if (hero && 'cms' in hero.dataset) { window.gpHeroStart = startHero; setTimeout(startHero, 3000); } else startHero();
 
   // Count-up numbers: <b data-count="1450" data-suffix="+" data-decimals="0">
   const fmt = (v, d) => v.toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
