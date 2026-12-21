@@ -67,6 +67,11 @@ function layout(route, meta, main) {
     { '@type': 'WebPage', name: title, description: meta.description, url, inLanguage: 'en-IN', isPartOf: { '@id': SITE_URL + '/#website' } },
   ];
   const bc = crumbsLd(main); if (bc) graph.push(bc);
+  if (/^\/blog\/[^/]+\/$/.test(route)) {
+    const h1 = (main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, title])[1].replace(/<[^>]+>/g, '');
+    const date = (main.match(/<time[^>]*datetime="([^"]+)"/) || [])[1];
+    graph.push({ '@type': 'BlogPosting', headline: h1, description: meta.description, url, mainEntityOfPage: url, image: SITE_URL + (meta.image || '/assets/img/orrery.webp'), ...(date ? { datePublished: date, dateModified: date } : {}), author: { '@id': SITE_URL + '/#organization' }, publisher: { '@id': SITE_URL + '/#organization' }, inLanguage: 'en-IN' });
+  }
   const faqs = [...main.matchAll(/<details><summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)];
   if (faqs.length) graph.push({ '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f[1].replace(/<[^>]+>/g, ''), acceptedAnswer: { '@type': 'Answer', text: f[2].replace(/<[^>]+>/g, '').trim() } })) });
   const img = SITE_URL + (meta.image || '/assets/img/orrery.webp');
