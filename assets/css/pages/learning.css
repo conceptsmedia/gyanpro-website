@@ -236,3 +236,11 @@
 @media(max-width:760px){.rows{grid-template-columns:1fr}}
 /* The page-level "reader" style shares its name with a two-column grid in base.css; keep these pages full width */
 .v3.reader{display:block}
+/* Mascots beside section headings */
+.lx,.ps-block{position:relative}
+.lm{position:absolute;right:0;top:-40px;width:min(170px,26vw);z-index:1;pointer-events:none}
+.ps-5e .lm,.ps-kit .lm{display:none}
+@media(max-width:760px){.lm{width:110px;top:-24px}}
+.lx-band .lm{top:-70px;width:min(130px,22vw)}
+/* Keep titles readable over the dark photo openers */
+.v3.panorama .over h1{color:#fff;text-shadow:0 2px 18px #0009}
