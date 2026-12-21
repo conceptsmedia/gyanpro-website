@@ -377,3 +377,4 @@ nav button{font-weight:500}
   main .mascot:not(.slide .mascot){position:static!important;display:block;width:110px!important;margin:0 0 6px auto!important;transform:none!important}
 }
 @media(max-width:760px){.labmatrix tbody th a{color:#fff!important;text-decoration-color:var(--sun)}.labmatrix tbody th a:hover{color:var(--sun)!important}}
+.wtopics,.wday{margin:46px 0}.wtopics .iconcards{grid-template-columns:repeat(3,1fr)}@media(max-width:800px){.wtopics .iconcards{grid-template-columns:1fr 1fr}}@media(max-width:520px){.wtopics .iconcards{grid-template-columns:1fr}}.wday .chips{margin-top:22px}
