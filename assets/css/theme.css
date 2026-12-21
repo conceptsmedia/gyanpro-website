@@ -42,7 +42,7 @@ small{font-family:var(--display);font-weight:600;letter-spacing:.08em;color:var(
 .topstrip .reach-us{display:flex;gap:18px;flex:none}
 .topstrip a{display:inline-flex;align-items:center;gap:6px;color:#fff;opacity:.92}
 .topstrip a:hover{opacity:1;color:var(--sun)}
-header{background:#fffdf8ee;backdrop-filter:blur(10px);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--coral),var(--sun),var(--mint),var(--sky),var(--grape)) 1}
+header{background:#fffdf8ee;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--coral),var(--sun),var(--mint),var(--sky),var(--grape)) 1}
 .bar{height:80px}
 nav{font-family:var(--display);font-weight:500;font-size:1.04rem;gap:clamp(14px,1.7vw,30px)}
 nav>a,nav button{position:relative;padding:6px 0}
@@ -378,3 +378,13 @@ nav button{font-weight:500}
 }
 @media(max-width:760px){.labmatrix tbody th a{color:#fff!important;text-decoration-color:var(--sun)}.labmatrix tbody th a:hover{color:var(--sun)!important}}
 .wtopics,.wday{margin:46px 0}.wtopics .iconcards{grid-template-columns:repeat(3,1fr)}@media(max-width:800px){.wtopics .iconcards{grid-template-columns:1fr 1fr}}@media(max-width:520px){.wtopics .iconcards{grid-template-columns:1fr}}.wday .chips{margin-top:22px}
+/* Cross-device QA (Safari/iOS + touch) */
+.dots button{position:relative}.dots button:before{content:"";position:absolute;inset:-14px -6px}
+a,button,summary,label{-webkit-tap-highlight-color:transparent}
+.wa-float{bottom:calc(20px + env(safe-area-inset-bottom,0px));right:calc(20px + env(safe-area-inset-right,0px))}
+#totop{bottom:calc(22px + env(safe-area-inset-bottom,0px));left:calc(20px + env(safe-area-inset-left,0px))}
+select{-webkit-appearance:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(hover:none){.btn:hover,.audiences a:hover,.cards a:hover{transform:none;box-shadow:none}}
+@media(max-width:700px){#totop{left:auto;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));width:42px;height:42px;font-size:1.1rem}}
+.labglance .statgrid>div{isolation:isolate}.labglance .statgrid>div:after{z-index:-1}
