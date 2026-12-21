@@ -10,7 +10,7 @@ p .textlink,.lead .textlink,li .textlink{display:inline}
 
 /* Breathing room between a heading and the card grid / numbered steps under it */
 .steps{margin-top:38px}
-.letters{margin-top:24px}
+main h2+.letters{margin-top:24px!important}
 .essay .chips+h3,.insight .chips+h3{margin-top:24px}
 
 /* Contact: form card and the navy contact card start on the same line; note + FAQ align to the page edge */
@@ -65,3 +65,64 @@ p .textlink,.lead .textlink,li .textlink{display:inline}
 /* Robotics hero is light now: intro text and photo caption were white on white */
 .page25 .opening p,.page25 .opening .duo span{color:#485170}
 .page25 .opening small{color:var(--coral,#ee5a3c)}
+
+/* Centred heroes: keep the intro text narrow enough to stay clear of the corner doodles */
+.directory .opening .lead,.catalog .opening .lead,.picker .opening .lead,.blueprint .opening .lead,.directory .opening p,.catalog .opening p,.picker .opening p,.blueprint .opening p{max-width:680px;margin-left:auto;margin-right:auto}
+
+/* Section that follows the blue "four steps" band: one gap, not two stacked */
+.labprocess+.wrap.bottom>.insight:first-child,.labprocess+.wrap.bottom>section:first-child{margin-top:0}
+
+/* Labs bubble chart on phones: small bubbles had labels spilling past the circle */
+@media(max-width:760px){
+  .bubbles a{width:max(104px,calc(var(--d)*.72));height:max(104px,calc(var(--d)*.72));padding:8px}
+  .bubbles span{font-size:.68rem;line-height:1.15;max-width:84%}
+}
+
+/* Stacked two-column grids on phones/tablets: a % row gap isn't counted in the height, so the next section ran into the list */
+@media(max-width:900px){.pair,.intro>.wrap,.article,.reader,.route,.spot,.skyline>.wrap,.kitstrip,.fieldnews,.outline,.skillroutes,.slide .wrap,.co-split,.co-kit,.ps-hero-grid,.ps-kit,.ps-5e,.show-hero .wrap,.sky-grid,.duo,.spread,.product,.shelfrow,.readergrid,.specgrid,.columns,.essay>.wrap,.plates,.blueprints,.gridtool{row-gap:28px}}
+
+/* Section mascots (desktop) sat over the first row of cards: smaller and lifted beside the heading */
+@media(min-width:761px){
+  .lm{top:-74px;width:min(140px,20vw)}
+  .co-sec>.mascot,.co-band>.mascot{top:-58px;width:130px}
+}
+/* Mascot with no heading next to it had nowhere to sit except on top of content */
+.co-sec>.mascot:not(:has(+.co-head)){display:none!important}
+
+/* Kaushal Bodh assessment donut: legend was cut off inside the narrow card, so stack ring over legend */
+.sk-donut{grid-template-columns:1fr;justify-items:center;gap:16px}
+.sk-donut ul{width:100%;max-width:280px}
+/* The donut shared its class name with a faded decorative ring in theme.css, which pushed it up over the text */
+.sk-donut .ring{opacity:1;border:0;left:auto;bottom:auto;height:auto;position:relative}
+
+/* A timeline rule down the side of a block of cards read as a stray line */
+.journey .route>div:first-child:has(.piecegrid){border-left:0;padding-left:0}
+
+/* Space between the main content and the closing block (insight / FAQ) was ~190px */
+.v3 .wrap.contents+.wrap.bottom{padding-top:36px}
+.v3 .wrap.contents+.wrap.bottom>.insight:first-child,.v3 .wrap.contents+.wrap.bottom>section:first-child{margin-top:0}
+/* Section mascots peek above their heading; give them room when a photo sits just above */
+@media (min-width:761px){.duo+.co-sec:has(>.mascot),.pair+.co-sec:has(>.mascot),.spread+.co-sec:has(>.mascot){margin-top:84px}}
+/* Three cards in a two-column row left one orphan; lay three across */
+@media (min-width:901px){.rows:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
+/* Tab panes: text column read as a lonely line in a large white box */
+.tabs .pane .duo>div:first-child>h3{margin:0 0 10px}
+.tabs .pane .duo>div:first-child>p{font-size:1.02rem;line-height:1.65}
+/* Phones: blocks after a floated mascot squeezed beside it; side-by-side .duo outside v3 pages never stacked */
+@media (max-width:700px){main .mascot+*+*{clear:both}}
+@media (max-width:720px){main .duo{grid-template-columns:minmax(0,1fr)!important;gap:24px}}
+@media (max-width:700px){main .mascot~:is(div,ul,ol,section,table):not([class*="head"]){clear:both}}
+@media (max-width:700px){.lx-band>.mascot{display:none!important}.lx-band .statgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lx-band .statgrid>div{padding-left:10px;padding-right:10px}.lx-band .statgrid b{font-size:clamp(1.35rem,6.2vw,1.8rem)}}
+/* Cards showed two icons side by side (decorative ::before plus the card's own icon) */
+.piecegrid>.piece:has(h2>.hic):before{display:none}
+.piecegrid>.piece:has(h2>.hic)>h2{padding-left:0!important;margin-top:0!important}
+/* Timetable strip on phones: question squeezed into a narrow column */
+@media (max-width:700px){.tt-strip summary{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:16px 18px}.tt-strip .q{grid-column:1/-1}.tt-strip .more{grid-column:1/-1}.tt-strip p{padding:0 18px 18px}}
+/* Observatories: yellow kicker meant for the dark hero leaked onto a light section */
+.page43 .lx:not(.lx-band) .lx-head small{color:var(--coral,#ee5a3c)}
+/* Science Parks (panorama hero): phone hero lost its dark background, leaving white text on cream */
+@media (max-width:900px){.v3.panorama .opening{background:#101735!important}}
+/* Equipment highlight tiles: words spilled out of the two narrow columns on phones */
+@media (max-width:520px){.hilite{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hilite span{padding:10px;gap:8px;font-size:.92rem;overflow-wrap:anywhere;min-width:0}.hilite i{width:34px;height:34px;font-size:1.15rem}}
+/* Floor-area calculator: Length and Width boxes sat at different heights */
+.sizes{align-items:end}.sizes label{display:flex;flex-direction:column;justify-content:flex-end;gap:8px}.sizes input{margin-top:0}
