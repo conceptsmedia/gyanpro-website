@@ -366,3 +366,7 @@ nav button{font-weight:500}
 .hb-grid>a{position:relative}
 @media(max-width:900px){.cta-band .wrap{grid-template-columns:1fr}.cta-band .wrap>.mascot-slot{display:none}.howwework .mascot{display:none}}
 @media(hover:none){.tilt{transform:none!important}}
+.contact-paths{padding:30px 0 50px}
+.contact-paths .iconcards{margin-top:40px}
+.contact aside .mascot{width:130px;display:block;margin:-10px auto 4px}
+.steps .emoji{display:block;font-size:2.1rem;margin-top:8px}

@@ -50,6 +50,11 @@ FAQ `<details><summary>` blocks automatically become FAQPage structured data; `.
 - `[data-count]` on any element counts up when scrolled into view
 - `.iconcards` — `<div class="iconcards"><div><span class="ic">🔬</span><h3>…</h3><p>…</p></div></div>`
 - `.chips` — tag pills: `<div class="chips"><span>Optics</span>…</div>`
+- `.mascot` — animated GyanPro mascot: an img with class "mascot" and src `/assets/img/mascot/<activity>.webp`
+  (build-a-bridge, code-a-robot, create-a-rainbow, explore-gears, explore-the-planets, grow-a-plant, light-a-bulb,
+  play-with-magnets, solve-a-shape-puzzle, test-a-paper-plane, test-floating-and-sinking, use-a-microscope).
+  Only where the activity matches the page.
+- `data-tilt` on any card adds the 3D hover tilt; `window.gpConfetti()` fires confetti
 - `.note`, `.matrix` (tables), `.faq`, `.tabs/.switch/.pane`, `.shelf` from the base styles
 
 ## Content rules

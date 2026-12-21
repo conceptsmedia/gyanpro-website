@@ -28,8 +28,15 @@ Status key: [x] done and verified on the preview · [ ] open · owner in bracket
 - [ ] Workshops and programmes styled after scienceutsav.com.
 
 ## CSR, company, blog [group 4: company thread]
-- [ ] CSR content modelled on stemlearning.in, showing the work done (projects and case studies).
+- [x] CSR content modelled on stemlearning.in, showing the work done (projects and case studies).
 - [x] Blog with starter posts; knowledge centre and case studies reachable.
+
+## Ng's follow-ups (21 Dec, afternoon)
+- [x] Site-wide liveliness layer: GyanPro mascot animations, hand-drawn doodles, tilt cards, drawn underlines,
+      scroll progress, rocket back-to-top, confetti on thank-you [foundation]
+- [ ] Every page visually rich and interactive, not AI-generated looking [all groups, final pass]
+- [ ] Admin backend for A2 hosting: blog posts, homepage announcement slides, case studies (add/edit/delete),
+      simple username and password [admin thread]
 
 ## Every page [final pass: foundation]
 - [ ] No page is thin or a wall of text. Each page has at least one visual block (infographic, steps, stats,
