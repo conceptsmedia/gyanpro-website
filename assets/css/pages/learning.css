@@ -244,3 +244,9 @@
 .lx-band .lm{top:-70px;width:min(130px,22vw)}
 /* Keep titles readable over the dark photo openers */
 .v3.panorama .over h1{color:#fff;text-shadow:0 2px 18px #0009}
+.es-m{display:block;width:min(170px,40vw);margin-top:18px}
+.essay .chips,.insight .chips{margin:4px 0 22px 17px}
+.insight>.es-m,.essay>.wrap>.es-m{grid-column:1;grid-row:2;align-self:start}
+.insight>h2,.essay>.wrap>h2{grid-column:1;grid-row:1}
+.insight>div,.essay>.wrap>div{grid-column:2;grid-row:1/span 2}
+@media(max-width:850px){.insight>.es-m,.essay>.wrap>.es-m{display:none}.insight>div,.essay>.wrap>div{grid-column:auto;grid-row:auto}}
