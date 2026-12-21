@@ -200,3 +200,39 @@
 .lx-path b{display:block;font:600 1.2rem var(--display);color:var(--navy);margin-bottom:6px}
 .lx-path span{color:var(--muted);font-size:.95rem}
 @media(max-width:760px){.lx-compare{grid-template-columns:1fr}.lx-path>div{border-right:0;border-bottom:2px dashed #ece6d6}}
+
+/* Proscientia video reviews (thumbnails link to YouTube, so the page stays light) */
+.ps-reviews{background:linear-gradient(135deg,#3b2f9c,var(--navy));border-radius:var(--r);padding:40px 34px}
+.ps-reviews .ps-head h2{color:#fff}.ps-reviews .ps-head p{color:#d7dcf5}.ps-reviews .ps-head small{color:var(--sun)}
+.ps-vids{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ps-vid{display:block;background:#fff;border-radius:20px;overflow:hidden;color:var(--ink);transition:transform .25s,box-shadow .25s}
+.ps-vid:hover{transform:translateY(-6px);box-shadow:0 18px 40px #0005}
+.ps-vid .thumb{display:grid;place-items:center;aspect-ratio:16/9;background:#1b2463 center/cover}
+.ps-vid .play{width:64px;height:64px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:1.4rem;padding-left:4px;box-shadow:0 0 0 8px #f15a3f55;transition:transform .2s}
+.ps-vid:hover .play{transform:scale(1.12)}
+.ps-vid .who{display:block;padding:16px 18px}
+.ps-vid .who b{display:block;font:600 1.1rem var(--display)}
+.ps-vid .who span{color:var(--muted);font-size:.92rem}
+.ps-hero .ps-play{background:#ffffff1f!important;border-color:transparent!important}
+@media(max-width:900px){.ps-vids{grid-template-columns:1fr}}
+
+/* Visual treatment for text-heavy sections on learning & STEM space pages */
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;counter-reset:row}
+.rows .piece{display:block;counter-increment:row;max-width:none;margin:0;padding:28px 26px 26px 26px;background:#fff;border:2px solid #efe8d9;border-top:8px solid var(--coral);border-radius:var(--r);transition:transform .25s,box-shadow .25s}
+.rows .piece:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.rows .piece:nth-child(4n+2){border-top-color:var(--sky)}.rows .piece:nth-child(4n+3){border-top-color:var(--mint)}.rows .piece:nth-child(4n+4){border-top-color:var(--grape)}
+.rows .piece h2{font-size:1.35rem;display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.rows .piece h2:before{content:counter(row);flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:600 1.05rem var(--display);background:#fde3dc;color:var(--coral)}
+.rows .piece:nth-child(4n+2) h2:before{background:var(--sky-l);color:#1c8bb8}.rows .piece:nth-child(4n+3) h2:before{background:var(--mint-l);color:#13917a}.rows .piece:nth-child(4n+4) h2:before{background:var(--grape-l);color:#5a3fb0}
+.rows .piece p{margin:0}
+.rows .piece+.piece{margin-top:0}
+.essay>.wrap>div{counter-reset:es}
+.essay>.wrap>div>h3{counter-increment:es;display:flex;align-items:center;gap:12px}
+.essay>.wrap>div>h3:before{content:counter(es);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:#fff;font:600 1rem var(--display);box-shadow:0 3px 0 var(--coral-d)}
+.essay>.wrap>div>h3:nth-of-type(2):before{background:var(--sky);box-shadow:0 3px 0 #1c8bb8}.essay>.wrap>div>h3:nth-of-type(3):before{background:var(--mint);box-shadow:0 3px 0 #13917a}
+.essay>.wrap>div>p{background:#ffffffb3;border-radius:16px;padding:16px 18px;margin-left:17px;border-left:3px dashed #e0d6c0}
+.readergrid .piece{background:#fff;border:2px solid #efe8d9;border-radius:var(--r);padding:24px;max-width:none}
+.readergrid .piece+.piece{margin-top:18px}
+@media(max-width:760px){.rows{grid-template-columns:1fr}}
+/* The page-level "reader" style shares its name with a two-column grid in base.css; keep these pages full width */
+.v3.reader{display:block}
