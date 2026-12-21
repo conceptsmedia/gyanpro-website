@@ -210,3 +210,24 @@
 .story .rows .piece h2{font-size:1.35rem;margin-bottom:10px}
 .v3 .note{position:relative;border-radius:0 var(--r) var(--r) 0;box-shadow:0 12px 28px #1b246312}
 @media(max-width:720px){.v3 .insight{padding:22px}}
+
+/* Review fixes (21 Dec) */
+.sk-blue{align-items:stretch}
+.sk-blue>div{display:flex;flex-direction:column;align-items:center;background:#fff;border:2px solid #dbe5fb;border-radius:var(--r);transition:border-color .25s,transform .25s}
+.sk-blue>div:hover{border-color:var(--sky);transform:translateY(-4px)}
+.sk-blue>div:nth-child(2){background:#fffdf5}
+.sk-blue svg{flex:none}
+.sk-blue .sk-area{display:block;font:600 clamp(1.9rem,3vw,2.5rem)/1.1 var(--display);color:var(--navy);margin-bottom:4px}
+.sk-blue p{flex:1}
+.sk-blue .chips{justify-content:center;margin-top:12px}
+/* keep doodles and mascots clear of centred headings */
+.blueprint .opening .sk-mascot,.catalog .opening .sk-mascot,.picker .opening .sk-mascot{width:140px;right:1.5vw}
+.blueprint .opening .wrap>*,.catalog .opening .wrap>*,.picker .opening .wrap>*{max-width:min(760px,100%)}
+@media(max-width:1240px){.blueprint .opening .sk-mascot,.catalog .opening .sk-mascot,.picker .opening .sk-mascot{display:none}}
+/* quieter type */
+.selection label p,.selection label span{font-weight:400}
+.selection label strong{font-weight:600}
+.v3 .insight>div>p:first-child:first-letter{all:unset}
+.v3 .insight>h2:before{display:grid}
+.v3 .insight .chips{margin:14px 0}
+.sk-journey h3,.sk-loop h3,.sk-bins h3,.iconcards h3{font-weight:600}
