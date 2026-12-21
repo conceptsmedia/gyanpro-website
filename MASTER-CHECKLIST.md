@@ -35,8 +35,8 @@ Status key: [x] done and verified on the preview · [ ] open · owner in bracket
 - [x] Site-wide liveliness layer: GyanPro mascot animations, hand-drawn doodles, tilt cards, drawn underlines,
       scroll progress, rocket back-to-top, confetti on thank-you [foundation]
 - [x] Every page visually rich and interactive, not AI-generated looking [all groups, final pass]
-- [ ] Admin backend for A2 hosting: blog posts, homepage announcement slides, case studies (add/edit/delete),
-      simple username and password [admin thread, in progress]
+- [x] Admin backend for A2 hosting: blog posts, homepage announcement slides, case studies (add/edit/delete),
+      simple username and password [admin thread, on main 1cf28e3]
 
 ## Every page [final pass: foundation]
 - [x] No page is thin or a wall of text. Each page has at least one visual block (infographic, steps, stats,
