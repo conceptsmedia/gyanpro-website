@@ -495,3 +495,6 @@ dialog.vplayer button{position:absolute;top:-48px;right:0;width:40px;height:40px
 .note:nth-of-type(2n):after{content:"🧪"}
 .pausenote:after{content:"⏸️"}
 .howwework .steps:before,.labprocess .steps:after{display:none!important}
+/* Amateur Scientist kit box: show the whole rectangular box, never a circle crop */
+.art img[src*="kit.png"]{object-fit:contain!important;border-radius:14px!important;height:auto!important;aspect-ratio:665/510;background:transparent;filter:drop-shadow(0 22px 30px #1b246333);transform:rotate(-3deg);animation:float 6s ease-in-out infinite}
+.art:has(img[src*="kit.png"]):before,.art:has(img[src*="kit.png"]):after{border-radius:32px!important;transform:rotate(3deg)}
