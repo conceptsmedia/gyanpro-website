@@ -8,12 +8,12 @@ for (const f of walk(OUT)) {
   const main = m[0].replace(/<section class="faq">[\s\S]*?<\/section>/g, '');
   const text = main.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   const words = text.split(' ').length;
-  const visuals = (main.match(/class="[^"]*\b(photo|steps|statgrid|iconcards|chips|matrix|mascot|zoom|shelf|paths|cards|tabs|postgrid|hb-grid|timeline|compare|gallery|planner|labpair|trail|reach|note)\b/g) || []).length
+  const visuals = (main.match(/class="[^"]*\b(photo|steps|statgrid|iconcards|chips|matrix|mascot|zoom|shelf|paths|cards|tabs|postgrid|hb-grid|timeline|compare|gallery|planner|labpair|trail|reach|note|sk-[a-z]+)\b/g) || []).length
     + (main.match(/<(img|svg|table|video|iframe)\b/g) || []).length;
   // longest run of consecutive <p> text without a visual between
   let run = 0, maxRun = 0;
-  for (const t of main.split(/(<[^>]+>)/)) {
-    if (/^<(img|svg|table|video|iframe)\b/.test(t) || /class="[^"]*\b(photo|steps|statgrid|iconcards|chips|matrix|mascot|zoom|shelf|paths|cards|tabs|postgrid|timeline|compare|gallery)\b/.test(t)) { run = 0; continue; }
+  for (const t of main.replace(/<table[\s\S]*?<\/table>/g, '<table></table>').split(/(<[^>]+>)/)) {
+    if (/^<(img|svg|table|video|iframe)\b/.test(t) || /class="[^"]*\b(photo|steps|statgrid|iconcards|chips|matrix|mascot|zoom|shelf|paths|cards|tabs|postgrid|timeline|compare|gallery|sk-[a-z]+)\b/.test(t) || /\bdata-visual\b/.test(t)) { run = 0; continue; }
     if (!t.startsWith('<')) { run += t.trim() ? t.trim().split(/\s+/).length : 0; maxRun = Math.max(maxRun, run); }
   }
   rows.push({ page: '/' + path.relative(OUT, path.dirname(f)).replace(/\\/g, '/') + '/', words, visuals, perVisual: Math.round(words / Math.max(1, visuals)), maxRun });

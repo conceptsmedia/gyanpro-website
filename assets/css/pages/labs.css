@@ -67,3 +67,35 @@
 .v3 .labglance .wrap>.chips{margin-top:14px}
 .v3 .labglance .wrap>.labnote{margin-top:16px}
 .v3 .labbars>*+*{margin-top:8px}
+
+/* Equipment highlights from the client's lab list */
+.labglance .wrap{position:relative}
+.labmascot{position:absolute;right:0;top:-10px;width:min(170px,30vw)}
+.v3 .labglance .wrap>.labmascot{margin-top:0}
+.hilite{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.v3 .labglance .wrap>.hilite,.v3 .labglance .wrap>.boardlists{margin-top:14px}
+.hilite span{background:#fff;border:2px solid #efe8d9;border-radius:16px;padding:14px 16px 14px 40px;font-weight:500;position:relative;line-height:1.35}
+.hilite span:before{content:"";position:absolute;left:15px;top:19px;width:12px;height:12px;border-radius:50%;background:var(--mint)}
+.hilite span:nth-child(3n+2):before{background:var(--coral)}.hilite span:nth-child(3n+3):before{background:var(--sky)}
+.boardlists{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.boardlists>div{background:#fff;border-radius:var(--r);padding:24px 26px;border-top:6px solid var(--navy)}
+.boardlists>div+div{border-top-color:var(--coral)}
+.boardlists .board{font:600 1.5rem var(--display);color:var(--navy);margin-right:10px}
+.boardlists .cnt{color:var(--coral);font-weight:600}
+.boardlists ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.boardlists li{padding-left:24px;position:relative;color:var(--muted)}
+.boardlists li:before{content:"✓";position:absolute;left:0;color:var(--mint);font-weight:700}
+/* ATL packages */
+.atlpacks{padding:56px 0;background:var(--grape-l)}
+.atlpacks h2{font-size:clamp(1.7rem,2.8vw,2.5rem);margin:6px 0 4px}
+.v3 .atlpacks .wrap>*+*{margin-top:22px}
+.atlpacks .iconcards small{display:block;margin-bottom:4px}
+.atlpacks .note{background:#fff}
+/* grouped matrix */
+.labmatrix tr.grp th{background:var(--sun-l);color:var(--ink);font-family:var(--display);font-size:1.05rem;padding:12px 20px}
+@media(max-width:760px){.labmascot{position:static;display:block;margin:0 auto 10px;width:130px}.labmatrix tr.grp th{background:var(--sun);color:var(--ink)}}
+.subjcards{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:16px}.subjcards>div{padding:20px}
+.essay .wrap:has(.essaysteps){display:block}
+.v3 .essay .essaysteps{margin-top:40px}
+.essaysteps>div{background:#fff}
+.essaysteps p{font-size:.95rem}
