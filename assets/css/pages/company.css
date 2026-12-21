@@ -228,3 +228,13 @@ main{overflow-x:clip}
 @media(max-width:1000px){.co-solutions{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.co-gallery{grid-template-columns:1fr 1fr;grid-auto-rows:140px}.co-partners{grid-template-columns:1fr}.essay .wrap>div p{padding-left:22px}}
 @media(max-width:560px){.co-solutions{gap:12px}.co-solutions p{display:none}.co-solutions .body{padding:12px 12px 14px}.co-solutions h3{font-size:1rem}.co-solutions .stat{font-size:.8rem}}
+
+/* Mascots (shared .mascot from theme.css), placed at the top-right of a section */
+.co-sec,.co-band{position:relative}
+.co-sec>.mascot,.co-band>.mascot{position:absolute;right:1%;top:-34px;width:150px;z-index:1;pointer-events:none}
+.co-head.center~.mascot,.co-sec>.mascot:has(+.co-head.center){right:6%}
+.post{position:relative}
+.post .post-mascot{float:right;width:170px;margin:-30px -20px 6px 20px;shape-outside:circle(50%)}
+.magazine .opening .wrap{position:relative}
+.opener-mascot{position:absolute;right:2%;bottom:-20px;width:190px}
+@media(max-width:900px){.co-sec>.mascot,.co-band>.mascot,.opener-mascot{display:none}.post .post-mascot{width:110px;margin:0 0 6px 12px}}
