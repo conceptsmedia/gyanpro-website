@@ -106,3 +106,39 @@
   };
   if (document.querySelector('.thanks-burst')) setTimeout(() => window.gpConfetti(), 300);
 })();
+
+// In-site video player: YouTube links open in a lightbox instead of leaving the site
+(() => {
+  const idOf = href => {
+    try {
+      const u = new URL(href, location.href);
+      if (/youtu\.be$/.test(u.hostname)) return { id: u.pathname.slice(1), t: u.searchParams.get('t') };
+      if (/youtube\.com$/.test(u.hostname.replace(/^www\.|^m\./, ''))) {
+        if (u.pathname === '/watch') return { id: u.searchParams.get('v'), t: u.searchParams.get('t') };
+        const m = u.pathname.match(/^\/(?:shorts|embed)\/([\w-]+)/); if (m) return { id: m[1], t: u.searchParams.get('t') };
+      }
+    } catch (e) {}
+    return null;
+  };
+  let dlg;
+  const open = v => {
+    if (!dlg) {
+      dlg = document.createElement('dialog'); dlg.className = 'vplayer';
+      dlg.innerHTML = '<button type="button" aria-label="Close video">×</button><iframe title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      document.body.appendChild(dlg);
+      const close = () => { dlg.querySelector('iframe').src = 'about:blank'; dlg.close(); };
+      dlg.querySelector('button').addEventListener('click', close);
+      dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+      dlg.addEventListener('cancel', () => { dlg.querySelector('iframe').src = 'about:blank'; });
+    }
+    const start = v.t ? '&start=' + parseInt(v.t, 10) : '';
+    dlg.querySelector('iframe').src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '?autoplay=1&rel=0&playsinline=1' + start;
+    dlg.showModal();
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const v = idOf(a.getAttribute('href'));
+    if (v && v.id && typeof HTMLDialogElement === 'function') { e.preventDefault(); open(v); }
+  });
+})();

@@ -388,3 +388,78 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(hover:none){.btn:hover,.audiences a:hover,.cards a:hover{transform:none;box-shadow:none}}
 @media(max-width:700px){#totop{left:auto;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));width:42px;height:42px;font-size:1.1rem}}
 .labglance .statgrid>div{isolation:isolate}.labglance .statgrid>div:after{z-index:-1}
+
+/* ===== Review round 2 (Ng, 21 Dec evening): site-wide ===== */
+/* Space above every FAQ / bottom block, wherever it follows a full-bleed band */
+.wrap.bottom{padding-top:clamp(48px,6vw,84px)}
+.wrap.bottom>.faq:first-child{margin-top:0}
+
+/* FAQ: down arrow that flips up when open */
+.faq summary:after{content:"";background:var(--sun-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f15a3f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background-color .2s}
+.faq details[open] summary:after{content:"";transform:translateY(-50%) rotate(180deg);background-color:var(--sun)}
+.faq summary:hover:after{background-color:var(--sun)}
+.faq details{transition:box-shadow .25s,border-color .25s}
+.faq details:hover{border-color:var(--sky)}
+
+/* Homepage audience strip: no yellow block on hover; lift + coloured underline + icon hop */
+.gateways a{position:relative;transition:transform .25s}
+.gateways a:hover{background:transparent;transform:translateY(-3px)}
+.gateways a:after{content:"";position:absolute;left:22%;right:22%;bottom:-4px;height:4px;border-radius:4px;background:var(--coral);transform:scaleX(0);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.gateways a:nth-child(1):after{background:var(--sky)}.gateways a:nth-child(2):after{background:var(--mint)}.gateways a:nth-child(3):after{background:var(--sun)}
+.gateways a:hover:after{transform:scaleX(1)}
+.gateways a:hover svg{animation:hop .5s ease}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-8px) rotate(-8deg)}70%{transform:translateY(2px)}}
+
+/* WhatsApp: standard round button */
+.wa-float{width:60px;height:60px;padding:0;justify-content:center;border-radius:50%;background:#25d366}
+.wa-float svg{width:34px;height:34px}
+.wa-float span{position:absolute;right:72px;top:50%;transform:translateY(-50%);max-width:none;background:#fff;color:var(--ink);padding:8px 14px!important;border-radius:12px;box-shadow:0 6px 20px #0002;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s}
+.wa-float:hover span{max-width:none;opacity:1}
+@media(max-width:700px){.wa-float{width:54px;height:54px}.wa-float svg{width:30px;height:30px}.wa-float span{display:none}}
+
+/* Hand-drawn wavy connector in every 4-step process */
+.howwework .steps:before,.labprocess .steps:after{border:0;height:18px;top:-8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='18' viewBox='0 0 120 18'%3E%3Cpath d='M0 9c10-7 18-8 30-1s21 8 31 0 19-8 30-1 19 7 29 1' fill='none' stroke='%23e8a33d' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/120px 18px repeat-x}
+.labprocess .steps:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='18' viewBox='0 0 120 18'%3E%3Cpath d='M0 9c10-7 18-8 30-1s21 8 31 0 19-8 30-1 19 7 29 1' fill='none' stroke='%23ffc83d' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* Dome photo: clean frame, no sprite bleed */
+.skyline .photo.dome{border:0;border-radius:50% 50% 24px 24px/38% 38% 24px 24px;aspect-ratio:3/2;box-shadow:0 0 0 8px #ffffff14,0 24px 60px #0007}
+
+/* Lab comparison table: header stays visible while scrolling (desktop/tablet) */
+@media(min-width:761px){
+ .matrix>div{overflow:visible}
+ .matrix thead th{position:sticky;top:80px;z-index:3;background:#25379b}
+ .matrix thead th:first-child{border-top-left-radius:16px}.matrix thead th:last-child{border-top-right-radius:16px}
+}
+
+/* Varied hover animations so cards don't all behave the same */
+.iconcards>div,.paths>a,.postgrid a,.hb-grid>a,.statgrid>div,.steps>div,.shelf>a{transition:transform .3s cubic-bezier(.3,1.4,.5,1),box-shadow .3s,border-color .3s,outline-color .3s;outline:3px solid transparent;outline-offset:3px}
+.iconcards>div:nth-child(3n+1):hover{outline-color:var(--sky)}
+.iconcards>div:nth-child(3n+2):hover{outline-color:var(--mint);transform:rotate(-1.2deg) translateY(-4px)}
+.iconcards>div:nth-child(3n+3):hover{outline-color:var(--grape);transform:rotate(1.2deg) translateY(-4px)}
+.steps>div:hover{border-color:var(--coral)}
+.steps>div:nth-child(even):hover{border-color:var(--sky)}
+.steps>div:hover:before{animation:pop .45s ease}
+@keyframes pop{50%{transform:scale(1.25)}}
+.statgrid>div:hover b{animation:jelly .6s ease}
+@keyframes jelly{30%{transform:scale(1.15,.85)}50%{transform:scale(.9,1.1)}70%{transform:scale(1.05,.95)}}
+.shelf>a:hover{transform:translateY(-6px)}.shelf>a:hover .photo{filter:saturate(1.2)}
+.postgrid a:hover{outline-color:var(--sun)}
+.chips span{transition:transform .25s,background .25s}.chips span:hover{transform:translateY(-3px) rotate(-2deg);background:var(--sun-l)}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#ffffff70,transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover:after{left:130%}
+
+/* In-site video player */
+dialog.vplayer{padding:0;border:0;border-radius:20px;background:#000;width:min(92vw,960px);overflow:visible}
+dialog.vplayer::backdrop{background:#0b1030d9}
+dialog.vplayer iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:20px}
+dialog.vplayer button{position:absolute;top:-48px;right:0;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);font-size:1.4rem;line-height:1}
+.howwework .steps:before,.labprocess .steps:after{z-index:0;top:-4px}
+.howwework .steps>div{background:linear-gradient(180deg,#fff 0,#fff 55%,var(--sky-l));border-width:2px}
+.howwework .steps>div:nth-child(1){background:linear-gradient(180deg,#fff 50%,#ffe9e3)}
+.howwework .steps>div:nth-child(3){background:linear-gradient(180deg,#fff 50%,var(--mint-l))}
+.howwework .steps>div:nth-child(4){background:linear-gradient(180deg,#fff 50%,var(--grape-l))}
+.howwework .steps .emoji{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:#fff;box-shadow:0 6px 16px #1b246318;font-size:1.9rem;margin:14px 0 4px}
+.howwework .steps>div:hover{transform:translateY(-6px) rotate(-.6deg)}
+.home .gateways a:hover,.gateways a:hover{background:transparent}
+.faq details[open] summary:after{background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/16px no-repeat}
