@@ -305,3 +305,18 @@ footer:before{content:"";display:block;height:6px;background:linear-gradient(90d
 nav button{font-weight:500}
 .home .gateways a+a{border-left:2px dashed #eee6d6;border-radius:0}
 @media(max-width:1320px) and (min-width:1101px){.logo img{width:132px}nav{gap:16px;font-size:.98rem}.tools{gap:8px}.bar .btn{padding:10px 16px}}
+/* Homepage blog strip */
+.homeblog{padding:80px 0 30px}
+.hb-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.hb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}
+.hb-grid>a{background:#fff;border:2px solid #efe8d9;border-radius:var(--r);overflow:hidden;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.hb-grid>a:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:var(--shadow)}
+.hb-grid .photo{border-radius:0;aspect-ratio:16/10}
+.hb-grid .body{padding:18px 20px 22px}
+.hb-grid .cat{display:inline-block;font:600 .78rem var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--coral);background:#fff1ec;border-radius:100px;padding:4px 10px}
+.hb-grid h3{font-size:1.2rem;margin:10px 0 8px}
+.hb-grid p{font-size:.95rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hb-grid .meta{display:flex;gap:6px;margin-top:12px;font-size:.85rem;color:#7a809a}
+.hb-grid>a:hover h3{color:var(--coral)}
+@media(max-width:900px){.hb-grid{grid-template-columns:1fr}}
+.slide .art img.kit{mix-blend-mode:multiply}
