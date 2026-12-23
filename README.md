@@ -22,6 +22,7 @@ The build prints any internal links that point to pages that do not exist yet.
 
 `node tools/build-a2.mjs` builds `dist-a2/`: the same static site plus a PHP admin at `/admin/` for blog posts,
 homepage announcement slides and case studies. See [server/cms/README.md](server/cms/README.md) for upload steps and login.
+The enquiry form uses `cms/enquiry.php` there, and needs a mailbox set up before go-live.
 
 ## Structure
 

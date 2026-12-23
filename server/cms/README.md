@@ -40,6 +40,31 @@ using the header, footer and page shells from the static build. The homepage sta
 reads `cms/api.php` and swaps in the slides, posts and case studies. On GitHub Pages and Netlify there is no PHP,
 so those builds keep showing the static content.
 
+## Enquiry form
+
+On A2 the form on `/contact/` posts to `cms/enquiry.php` (Netlify Forms only works on Netlify, where the form is unchanged).
+It checks the fields, saves a copy of the enquiry, emails it to `enquiry_to` in `cms/config.php` (info@gyanpro.com) with
+the visitor as reply-to, and shows the thank-you page. If the email can't be sent, the visitor is asked to email or call.
+
+- **Saved copies:** every enquiry is added to `enquiries.jsonl` in the data folder, with `email_sent` true or false.
+  It holds personal details, so open it only in cPanel and delete old entries when they are no longer needed.
+- **Spam:** a hidden field, a check that the form was sent from this site, and at most 10 enquiries an hour per address.
+
+### Set up sending before go-live
+
+GyanPro's email is on Zoho, so send through a Zoho mailbox. Create `mail.json` in the data folder (`~/gyanpro-cms-data/`),
+readable only by the account (permission 600). Never commit it.
+
+```json
+{ "host": "smtp.zoho.com", "port": 465, "user": "website@gyanpro.com", "pass": "app password from Zoho" }
+```
+
+Use the server name shown in that mailbox's Zoho Mail settings. The sender is always the `user` mailbox. Optional: `"to"` sends enquiries to a different address.
+
+Without `mail.json` the server's own PHP `mail()` is used. That is less reliable here: the domain's SPF record names only
+Zoho, so messages may land in spam. It also needs cPanel → Email Routing set to **Remote Mail Exchanger**, or the server
+may try to deliver info@gyanpro.com to itself. After setup, send one enquiry and check that it arrives.
+
 ## Files
 
 ```
@@ -47,6 +72,7 @@ server/cms/config.php      temporary login hash, data folder, upload limits, sit
 server/cms/lib.php         storage, login, HTML cleaning, uploads, card rendering
 server/cms/view.php        public blog and case study pages
 server/cms/api.php         JSON feed for the homepage
+server/cms/enquiry.php     enquiry form: checks, saves and emails each enquiry
 server/cms/admin/          the admin screens (index.php, admin.css, admin.js)
 tools/build-a2.mjs         builds dist-a2/ (static site + cms/ + seed content + .htaccess)
 ```

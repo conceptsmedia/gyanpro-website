@@ -19,6 +19,13 @@ for (const f of htmlFiles(OUT)) {
   if (s.startsWith('<!DOCTYPE html><html ')) fs.writeFileSync(f, s.replace('<html ', '<html data-cms-api="/cms/api.php" '));
 }
 
+// The enquiry form posts to PHP here instead of Netlify Forms
+const contact = path.join(OUT, 'contact/index.html');
+const netlifyForm = 'action="/thank-you/" data-netlify="true" netlify-honeypot="company_website"';
+const contactHtml = fs.readFileSync(contact, 'utf8');
+if (!contactHtml.includes(netlifyForm)) throw new Error('Could not find the enquiry form; check src/pages/contact/index.html');
+fs.writeFileSync(contact, contactHtml.replace(netlifyForm, 'action="/cms/enquiry.php"'));
+
 // 2. Copy the PHP admin (never the data folder)
 const copy = (from, to) => {
   fs.mkdirSync(to, { recursive: true });
