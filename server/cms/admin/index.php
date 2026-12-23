@@ -8,11 +8,12 @@ header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
-header('Referrer-Policy: same-origin');
+header('Referrer-Policy: no-referrer');
+header('X-Robots-Tag: noindex, nofollow, noarchive');
 header("Content-Security-Policy: default-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; form-action 'self'");
 
 $a = $_GET['a'] ?? 'home';
-$self = cms_base() . 'admin/';
+$self = cms_base() . admin_path() . '/';
 
 // ---------- content types ----------
 $SITE_IMAGES = ['/assets/img/kit.png', '/assets/img/orrery.webp', '/assets/img/hero-csr.webp', '/assets/img/hero-park.webp', '/assets/img/room1.webp', '/assets/img/room4.webp', '/assets/img/room14.webp', '/assets/img/room19.webp'];
@@ -179,6 +180,19 @@ if ($a === 'settings' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     flash('Slideshow setting saved.');
     go('a=list&t=announcements');
 }
+if ($a === 'status' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    check_csrf();
+    $s = load('settings');
+    $s['offline_message'] = trim(substr(preg_replace('/\s+/', ' ', (string)($_POST['offline_message'] ?? '')), 0, 600));
+    save('settings', $s);
+    try {
+        if (isset($_POST['turn'])) {
+            set_site_offline($_POST['turn'] === 'off');
+            flash($_POST['turn'] === 'off' ? 'The website is now switched OFF. Visitors see the “back soon” page. This admin keeps working.' : 'The website is back ON for everyone.');
+        } else flash('Message saved.');
+    } catch (Throwable $e) { flash($e->getMessage(), 'err'); }
+    go();
+}
 if ($a === 'account' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     check_csrf();
     $c = credentials();
@@ -203,7 +217,7 @@ function head(string $title): void {
         global $TYPES, $a, $type;
         echo '<header class="top"><a class="brand" href="' . h($self) . '"><img src="' . h(u('/assets/img/logo.png')) . '" alt="GyanPro" width="120"><span>Admin</span></a><nav>';
         foreach ($TYPES as $k => $t) echo '<a href="?a=list&amp;t=' . $k . '"' . ($type === $k ? ' aria-current="page"' : '') . '>' . $t['icon'] . ' ' . h($t['label']) . '</a>';
-        echo '</nav><div class="me"><a href="' . h(u('/')) . '" target="_blank" rel="noopener">View website ↗</a><a href="?a=account"' . ($a === 'account' ? ' aria-current="page"' : '') . '>Account</a><form method="post" action="?a=logout">' . csrf_field() . '<button class="link">Sign out</button></form></div></header>';
+        echo '</nav>' . (site_offline() ? '<a class="offbadge" href="' . h($self) . '">Site is OFF</a>' : '') . '<div class="me"><a href="' . h(u('/')) . '" target="_blank" rel="noopener">View website ↗</a><a href="?a=account"' . ($a === 'account' ? ' aria-current="page"' : '') . '>Account</a><form method="post" action="?a=logout">' . csrf_field() . '<button class="link">Sign out</button></form></div></header>';
     }
     echo '<main class="wrap">';
     if ($f) echo '<p class="flash ' . h($f[1]) . '" role="status">' . h($f[0]) . '</p>';
@@ -332,6 +346,11 @@ $c = credentials();
 head('Dashboard');
 echo '<div class="bar"><h1>Hello! What would you like to update?</h1></div>';
 if (!$c['changed']) echo '<p class="flash warn">You are using the temporary password. <a href="?a=account">Choose your own password</a>.</p>';
+$off = site_offline();
+echo '<section class="status ' . ($off ? 'is-off' : 'is-on') . '"><div><span class="lamp" aria-hidden="true"></span><div><h2>Website is ' . ($off ? 'OFF' : 'ON') . '</h2><p>' . ($off ? 'Visitors see a “back soon” page. Only this admin works.' : 'Everyone can see the website.') . '</p></div></div>'
+    . '<form method="post" action="?a=status">' . csrf_field()
+    . '<details><summary>Message shown while the site is off</summary><textarea name="offline_message" rows="3" maxlength="600">' . h(setting('offline_message', '') ?: OFFLINE_MESSAGE) . '</textarea><button class="btn small ghost">Save message</button></details>'
+    . '<button class="btn ' . ($off ? '' : 'danger') . '" name="turn" value="' . ($off ? 'on' : 'off') . '"' . ($off ? '' : ' data-confirm="Switch the whole website off? Visitors will see the “back soon” page until you switch it on again."') . '>' . ($off ? 'Switch website ON' : 'Switch website OFF') . '</button></form></section>';
 echo '<div class="cards">';
 foreach ($TYPES as $k => $t) {
     $all = load($k);

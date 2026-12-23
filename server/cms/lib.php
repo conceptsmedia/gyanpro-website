@@ -107,6 +107,25 @@ function live_announcements(): array {
 }
 function setting(string $k, $default = null) { $s = load('settings'); return array_key_exists($k, $s) ? $s[$k] : $default; }
 
+// ---------- private admin address and site on/off switch ----------
+// The A2 build writes cms/admin-path.php with the private admin address (kept out of the public repo).
+function admin_path(): string {
+    static $p = null;
+    if ($p === null) {
+        $f = CMS_DIR . '/admin-path.php';
+        $p = file_exists($f) ? (string)(require $f) : 'admin';
+        if (!preg_match('/^[A-Za-z0-9_-]{3,64}$/', $p)) $p = 'admin';
+    }
+    return $p;
+}
+function offline_flag(): string { return dirname(CMS_DIR) . '/.site-offline'; }
+function site_offline(): bool { return file_exists(offline_flag()); }
+function set_site_offline(bool $off): void {
+    if ($off) { if (@file_put_contents(offline_flag(), date('c') . "\n") === false) throw new RuntimeException('Could not switch the site off: the website folder is not writable.'); }
+    elseif (file_exists(offline_flag()) && !@unlink(offline_flag())) throw new RuntimeException('Could not switch the site back on: delete the .site-offline file in public_html.');
+}
+const OFFLINE_MESSAGE = 'We are making a few improvements and will be back shortly. For anything urgent, email info@gyanpro.com or call +91 97406 24497.';
+
 // ---------- sessions, login, CSRF ----------
 function start_session(): void {
     if (session_status() === PHP_SESSION_ACTIVE) return;

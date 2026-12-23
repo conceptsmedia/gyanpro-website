@@ -1,6 +1,7 @@
 // GyanPro admin: confirmations, picture picker and the simple text editor.
 (() => {
   // Confirm before deleting
+  document.querySelectorAll('button[data-confirm]').forEach(b => b.addEventListener('click', e => { if (!confirm(b.dataset.confirm)) e.preventDefault(); }));
   document.querySelectorAll('form[data-confirm]').forEach(f => f.addEventListener('submit', e => { if (!confirm(f.dataset.confirm)) e.preventDefault(); }));
 
   const form = document.querySelector('form.edit[data-upload]');
