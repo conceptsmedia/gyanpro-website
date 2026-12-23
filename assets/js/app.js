@@ -25,7 +25,7 @@ inp.onkeydown=e=>{if(e.key==='Enter')$('#results a')?.click()}
 all('.tabs').forEach(t=>{let btns=[...t.querySelectorAll('.switch button')],panes=[...t.querySelectorAll('.pane')];let switchTo=i=>{panes.forEach((p,j)=>{p.hidden=i!==j;btns[j].setAttribute('aria-pressed',j===i)})};let slug=b=>b.textContent.toLowerCase().replaceAll(' ','-');btns.forEach((b,i)=>b.onclick=()=>{switchTo(i);if(location.pathname!==BASE)history.replaceState(null,'','#'+slug(b))});let i=btns.findIndex(b=>slug(b)===location.hash.slice(1));if(i>=0)switchTo(i)})
 let f=$('#enquiry')
 if(f){let params=new URLSearchParams(location.search),el=f.elements;if(params.has('group'))el.group.value=params.get('group');el.topic.value=(params.get('topic')||'').slice(0,180);if(el.topic.value.includes('Careers'))el.group.value='Careers';if(!el.group.value)el.group.value='Other';el.page.value=document.referrer||location.href
-if(f.getAttribute('action'))f.setAttribute('action',BASE+'thank-you/')
+if(/thank-you\/$/.test(f.getAttribute('action')))f.setAttribute('action',BASE+'thank-you/')
 f.onsubmit=e=>{if(/github\.io$/.test(location.hostname)){e.preventDefault();let n=f.querySelector('.formnote');n.textContent='Preview site: the form is checked and ready, and starts emailing enquiries once the site is published on Netlify.';n.classList.add('flash')}}}
 const light=$('#light')
 all('.zoom').forEach(b=>b.onclick=()=>{

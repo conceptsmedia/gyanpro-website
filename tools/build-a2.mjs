@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { REDIRECTS } from './site.mjs';
+import { REDIRECTS, QR_REDIRECTS } from './site.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(ROOT, process.env.OUT || 'dist-a2');
@@ -18,6 +18,13 @@ for (const f of htmlFiles(OUT)) {
   const s = fs.readFileSync(f, 'utf8');
   if (s.startsWith('<!DOCTYPE html><html ')) fs.writeFileSync(f, s.replace('<html ', '<html data-cms-api="/cms/api.php" '));
 }
+
+// The enquiry form posts to PHP here instead of Netlify Forms
+const contact = path.join(OUT, 'contact/index.html');
+const netlifyForm = 'action="/thank-you/" data-netlify="true" netlify-honeypot="company_website"';
+const contactHtml = fs.readFileSync(contact, 'utf8');
+if (!contactHtml.includes(netlifyForm)) throw new Error('Could not find the enquiry form; check src/pages/contact/index.html');
+fs.writeFileSync(contact, contactHtml.replace(netlifyForm, 'action="/cms/enquiry.php"'));
 
 // 2. Copy the PHP admin (never the data folder)
 const copy = (from, to) => {
@@ -86,7 +93,9 @@ const w = (n, d) => fs.writeFileSync(path.join(CMS, 'seed', n + '.json'), JSON.s
 w('posts', posts); w('cases', cases); w('announcements', []); w('settings', { hide_default_slides: false });
 
 // 5. Apache rules
-const redirects = REDIRECTS.map(([a, b]) => `RewriteRule ^${a.slice(1).replace(/\/$/, '')}/?$ ${b} [R=301,L]`).join('\n');
+const rule = ([a, b, code = 301]) => `RewriteRule ^${a.slice(1).replace(/\/$/, '')}/?$ ${b} [R=${code},L]`;
+const redirects = REDIRECTS.map(rule).join('\n');
+const qrRedirects = QR_REDIRECTS.map(rule).join('\n');
 fs.writeFileSync(path.join(OUT, '.htaccess'), `# GyanPro on A2 Hosting (Apache / LiteSpeed + PHP)
 Options -Indexes
 DirectoryIndex index.html index.php
@@ -96,6 +105,9 @@ AddDefaultCharset UTF-8
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteBase /
+
+# Science park QR codes (tools/qr-redirects.json). Keep these first, so the printed labels always work.
+${qrRedirects}
 
 # Force HTTPS (uncomment once the SSL certificate is active)
 # RewriteCond %{HTTPS} !=on

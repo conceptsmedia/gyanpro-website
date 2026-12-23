@@ -3,7 +3,7 @@
 // SITE_URL=https://gyanpro.com            -> canonical/og URLs (default gyanpro.com)
 import fs from 'node:fs';
 import path from 'node:path';
-import { SITE, NAV, FOOTER, REDIRECTS } from './tools/site.mjs';
+import { SITE, NAV, FOOTER, REDIRECTS, QR_REDIRECTS } from './tools/site.mjs';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const SRC = path.join(ROOT, 'src/pages');
@@ -46,7 +46,7 @@ function header(route) {
 function footer() {
   const cols = FOOTER.map(([h, links]) => `<div><strong>${esc(h)}</strong>${links.map(([l, href]) => `<a href="${href}">${esc(l)}</a>`).join('')}</div>`).join('');
   return `<section class="cta-band"><div class="wrap"><div class="cta-art" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div><div><h2>Let’s build something students will remember.</h2><p>Tell us about your school, CSR project or child. We’ll suggest the right lab, programme or kit.</p></div><div class="mascot-slot" aria-hidden="true"><img class="mascot" src="/assets/img/mascot/light-a-bulb.webp" alt="" width="150" height="150" loading="lazy"></div><div class="cta-actions"><a class="btn yellow" href="/contact/">Send an enquiry</a><a class="btn ghost" href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">WhatsApp us</a></div></div></section>
-<footer><div class="wrap foot"><div class="foot-brand"><a class="logo" href="/"><img src="/assets/img/logo.png" alt="GyanPro home" width="168" height="51"></a><p class="tagline">We are a for-purpose, impact-first STEM education organisation where we research, promote &amp; teach conceptual learning of science.</p><p>${SITE.address.join('<br>')}</p><a href="mailto:${SITE.email}">${icon.mail} ${SITE.email}</a>${SITE.phones.map(([t, l]) => `<a href="tel:${t}">${icon.phone} ${l}</a>`).join('')}<div class="social">${SITE.social.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="GyanPro on ${n}">${icon[n]}</a>`).join('')}</div></div>${cols}</div><div class="wrap end"><span>© ${new Date().getFullYear()} ${esc(SITE.legalName)} · <a href="https://gyanpro.com/privacy/">Privacy</a> · <a href="https://gyanpro.com/terms/">Terms</a></span><a class="credit" href="https://theconceptsmedia.com/" target="_blank" rel="noopener">Made with ♥ by Concepts Media</a></div></footer>
+<footer><div class="wrap foot"><div class="foot-brand"><a class="logo" href="/"><img src="/assets/img/logo.png" alt="GyanPro home" width="168" height="51"></a><p class="tagline">We are a for-purpose, impact-first STEM education organisation where we research, promote &amp; teach conceptual learning of science.</p><p>${SITE.address.join('<br>')}</p><a href="mailto:${SITE.email}">${icon.mail} ${SITE.email}</a>${SITE.phones.map(([t, l]) => `<a href="tel:${t}">${icon.phone} ${l}</a>`).join('')}<div class="social">${SITE.social.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="GyanPro on ${n}">${icon[n]}</a>`).join('')}</div></div>${cols}</div><div class="wrap end"><span>© ${new Date().getFullYear()} ${esc(SITE.legalName)} · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span><a class="credit" href="https://theconceptsmedia.com/" target="_blank" rel="noopener">Made with ♥ by Concepts Media</a></div></footer>
 <a class="wa-float" href="https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('Hello GyanPro, I would like to know more about')}" target="_blank" rel="noopener" aria-label="Chat with GyanPro on WhatsApp">${icon.whatsapp}<span>Chat with us</span></a><button id="totop" aria-label="Back to top">🚀</button>`;
 }
 
@@ -150,7 +150,7 @@ fs.writeFileSync(path.join(OUT, 'search.json'), JSON.stringify(search));
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(p => !p.meta.noindex).sort((a, b) => a.route.localeCompare(b.route)).map(p => `<url><loc>${SITE_URL}${p.route}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), process.env.NOINDEX ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
-fs.writeFileSync(path.join(OUT, '_redirects'), REDIRECTS.map(([a, b]) => `${a} ${b} 301\n${a.replace(/\/$/, '')} ${b} 301`).join('\n') + '\n');
+fs.writeFileSync(path.join(OUT, '_redirects'), [...QR_REDIRECTS, ...REDIRECTS].map(([a, b, code = 301]) => `${a} ${b} ${code}\n${a.replace(/\/$/, '')} ${b} ${code}`).join('\n') + '\n');
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 const notFound = rebase(layout('/404/', { title: 'Page not found | GyanPro', description: 'This page could not be found.', noindex: true }, `<main><span id="start" tabindex="-1"></span><section class="wrap thanks"><img class="mascot" src="/assets/img/mascot/test-a-paper-plane.webp" alt="" width="210" height="210"><small>Error 404</small><h1>Oops! This experiment went off course.</h1><p class="lead">The page you’re looking for has moved or doesn’t exist. Try the search, or start again from the home page.</p><div class="actions"><a class="btn" href="/">Back to home</a> <a class="btn ghost" href="/contact/">Contact us</a></div></section></main>`));
 fs.writeFileSync(path.join(OUT, '404.html'), notFound);

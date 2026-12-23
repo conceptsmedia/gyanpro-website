@@ -20,6 +20,11 @@ return [
     'upload_url' => '/uploads/',
     'max_upload_mb' => 5,
 
+    // Enquiry form (/contact/): who receives enquiries, and the sender shown when the server sends the email itself.
+    // Mailbox (SMTP) details never go here: put them in mail.json in the data folder (see README, "Enquiry form").
+    'enquiry_to' => 'info@gyanpro.com',
+    'enquiry_from' => 'website@gyanpro.com',
+
     // Site address used for canonical links (no trailing slash)
     'site_url' => 'https://gyanpro.com',
 ];

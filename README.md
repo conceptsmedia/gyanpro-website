@@ -22,6 +22,7 @@ The build prints any internal links that point to pages that do not exist yet.
 
 `node tools/build-a2.mjs` builds `dist-a2/`: the same static site plus a PHP admin at `/admin/` for blog posts,
 homepage announcement slides and case studies. See [server/cms/README.md](server/cms/README.md) for upload steps and login.
+The enquiry form uses `cms/enquiry.php` there, and needs a mailbox set up before go-live.
 
 ## Structure
 
@@ -68,6 +69,8 @@ FAQ `<details><summary>` blocks automatically become FAQPage structured data; `.
 - Counters (1,450+ schools, 500+ labs, 2 million+ kits, 1.5 million+ beneficiaries) come from the client's brochure.
 - Keep every phone number: +91 97406 24497, +91 99006 16417, +91 81970 89425.
 - `/early-childhood-stem/` was removed on the client's request and redirects to `/student-programmes/`.
+- `tools/qr-redirects.json` holds the 101 science park QR addresses. They are printed on physical labels at the park, so never
+  remove or rename one. Both the A2 and Netlify builds include them.
 - "Science lectures & demonstrations" is now "Science shows & demonstrations".
 
 ## Parallel work
