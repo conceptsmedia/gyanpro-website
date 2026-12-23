@@ -1,0 +1,193 @@
+# TEST SITE ONLY: password for new.gyanpro.com. Remove this block before the site goes live.
+AuthType Basic
+AuthName "GyanPro test site"
+AuthUserFile /var/www/f6887e8f-8f56-4142-9862-2dbdbd6a7188/.htpasswd-new-site
+Require valid-user
+Header always set X-Robots-Tag "noindex, nofollow"
+
+# GyanPro on A2 Hosting (Apache / LiteSpeed + PHP)
+Options -Indexes
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# Science park QR codes (tools/qr-redirects.json). Keep these first, so the printed labels always work.
+RewriteRule ^blog/center-of-gravity-science-theme-park/?$ https://youtu.be/hR-i7K9i2dQ [R=302,L]
+RewriteRule ^blog/centre-of-gravity-science-theme-park/?$ https://youtu.be/hR-i7K9i2dQ [R=302,L]
+RewriteRule ^blog/first-order-lever-science-theme-park/?$ https://youtu.be/7Y7o1UkUkC4 [R=302,L]
+RewriteRule ^blog/first-order-lever-see-saw-science-theme-park/?$ https://youtu.be/-f2AocNS1Do [R=302,L]
+RewriteRule ^blog/first-order-lever-seesaw-science-theme-park/?$ https://youtu.be/-f2AocNS1Do [R=302,L]
+RewriteRule ^blog/friction-and-speed-science-theme-park/?$ https://youtu.be/5NtgQiKUMxo [R=302,L]
+RewriteRule ^blog/geodesic-dome-science-theme-park/?$ https://youtu.be/ui_KRG8C1Lo [R=302,L]
+RewriteRule ^blog/how-friction-help-science-theme-park/?$ https://youtu.be/XKHvQscMvgs [R=302,L]
+RewriteRule ^blog/how-friction-helps-science-theme-park/?$ https://youtu.be/XKHvQscMvgs [R=302,L]
+RewriteRule ^blog/humidity-meter-science-theme-park/?$ https://youtu.be/zzhzPrA3q5A [R=302,L]
+RewriteRule ^blog/play-with-mirrors-science-theme-park/?$ https://youtu.be/3WOn2Naatf4 [R=302,L]
+RewriteRule ^blog/principle-of-lever-science-theme-park/?$ https://youtu.be/7Y7o1UkUkC4 [R=302,L]
+RewriteRule ^blog/see-saw-science-theme-park/?$ https://youtu.be/-f2AocNS1Do [R=302,L]
+RewriteRule ^blog/seesaw-science-theme-park/?$ https://youtu.be/-f2AocNS1Do [R=302,L]
+RewriteRule ^stem/3d-pendulum-science-theme-park/?$ https://youtu.be/LGp40qn7I4s [R=301,L]
+RewriteRule ^stem/angular-momentum-science-theme-park/?$ https://youtu.be/ApHPIRg50dU [R=301,L]
+RewriteRule ^stem/arch-bridge-science-theme-park/?$ https://youtu.be/HfZNe80FNgg [R=301,L]
+RewriteRule ^stem/archimedes-screw-science-theme-park/?$ https://youtu.be/jwbFaUokX8E [R=301,L]
+RewriteRule ^stem/automobile-working-model-science-theme-park/?$ https://youtu.be/I7YhcrIKVrs [R=301,L]
+RewriteRule ^stem/bartons-pendulum-science-theme-park/?$ https://youtu.be/Pt6KGD5GPtg [R=301,L]
+RewriteRule ^stem/bell-tower-science-theme-park/?$ https://youtu.be/8JaYYvkcS2c [R=301,L]
+RewriteRule ^stem/bow-ditch-curve-swing-science-theme-park/?$ https://youtu.be/vmvq2je39sg [R=301,L]
+RewriteRule ^stem/center-of-gravity-science-theme-park/?$ https://youtu.be/hR-i7K9i2dQ [R=302,L]
+RewriteRule ^stem/centre-of-gravity-science-theme-park/?$ https://youtu.be/hR-i7K9i2dQ [R=302,L]
+RewriteRule ^stem/centrifugal-force-science-theme-park/?$ https://youtu.be/YmBP3TW4Pi0 [R=301,L]
+RewriteRule ^stem/circus-of-energy-science-theme-park/?$ https://youtu.be/X5SsyTqODvY [R=301,L]
+RewriteRule ^stem/conservation-of-momentum-science-theme-park/?$ https://youtu.be/dQkW_M3mXFQ [R=301,L]
+RewriteRule ^stem/crystal-structure-science-theme-park/?$ https://youtu.be/W3LrZV7rgS0 [R=301,L]
+RewriteRule ^stem/cycloidal-path-science-theme-park/?$ https://youtu.be/jkeZ8kKXcbo [R=301,L]
+RewriteRule ^stem/dna-model-science-theme-park/?$ https://youtu.be/hSBXxnRNHpE [R=301,L]
+RewriteRule ^stem/double-ended-cone-science-theme-park/?$ https://youtu.be/gFLkrv9mvXc [R=301,L]
+RewriteRule ^stem/echo-tube-science-theme-park-gyanpro/?$ https://youtu.be/no0uw3t8S4I [R=301,L]
+RewriteRule ^stem/first-order-lever-science-theme-park/?$ https://youtu.be/7Y7o1UkUkC4 [R=302,L]
+RewriteRule ^stem/first-order-lever-see-saw-science-theme-park/?$ https://youtu.be/-f2AocNS1Do [R=302,L]
+RewriteRule ^stem/first-order-lever-seesaw-science-theme-park/?$ https://youtu.be/-f2AocNS1Do [R=302,L]
+RewriteRule ^stem/floating-bird-science-theme-park/?$ https://youtu.be/IalkVVWGFew [R=301,L]
+RewriteRule ^stem/friction-and-speed-science-theme-park/?$ https://youtu.be/5NtgQiKUMxo [R=302,L]
+RewriteRule ^stem/gear-belt-and-chain-drive-science-theme-park/?$ https://youtu.be/bovKughrZR4 [R=301,L]
+RewriteRule ^stem/gear-train-science-theme-park/?$ https://youtu.be/Jwqz0kvA9CI [R=301,L]
+RewriteRule ^stem/geodesic-dome-science-theme-park/?$ https://youtu.be/ui_KRG8C1Lo [R=302,L]
+RewriteRule ^stem/gravity-ball-science-theme-park/?$ https://youtu.be/LqIKqVWuMI0 [R=301,L]
+RewriteRule ^stem/how-friction-help-science-theme-park/?$ https://youtu.be/XKHvQscMvgs [R=302,L]
+RewriteRule ^stem/how-friction-helps-science-theme-park/?$ https://youtu.be/XKHvQscMvgs [R=302,L]
+RewriteRule ^stem/humidity-meter-science-theme-park/?$ https://youtu.be/zzhzPrA3q5A [R=302,L]
+RewriteRule ^stem/hydroelectric-powerplant-science-theme-park/?$ https://youtu.be/BHRXgCUhaQY [R=301,L]
+RewriteRule ^stem/illusion-science-theme-park-2/?$ https://youtu.be/JNbfzSOBf2k [R=301,L]
+RewriteRule ^stem/inclined-plane-science-theme-park/?$ https://youtu.be/P4MpQNoug3E [R=301,L]
+RewriteRule ^stem/lift-yourself-science-theme-park/?$ https://youtu.be/82oarhuqI9Q [R=301,L]
+RewriteRule ^stem/lissajous-figures-science-theme-park/?$ https://youtu.be/a-gK5RmPr3I [R=301,L]
+RewriteRule ^stem/loop-the-loop-science-theme-park/?$ https://youtu.be/XMGxffb_4l0 [R=301,L]
+RewriteRule ^stem/mass-and-inertia-science-theme-park/?$ https://youtu.be/d0k2X9NknRU [R=301,L]
+RewriteRule ^stem/maxima-minima-thermometer-science-theme-park/?$ https://youtu.be/jbJnQKgE62w [R=301,L]
+RewriteRule ^stem/minus-1-plus-1-less-than-1-science-theme-park/?$ https://youtu.be/1DLrdXjQz_s [R=301,L]
+RewriteRule ^stem/mobius-band-science-theme-park/?$ https://youtu.be/UtwD-Jqq-Y4 [R=301,L]
+RewriteRule ^stem/musical-tubes-science-theme-park/?$ https://youtu.be/LiVmkVTx-tA [R=301,L]
+RewriteRule ^stem/newtons-color-disc-science-theme-park/?$ https://youtu.be/nTSudhqu6ps [R=301,L]
+RewriteRule ^stem/newtons-third-law-science-theme-park/?$ https://youtu.be/k7Pi0hyAi0o [R=301,L]
+RewriteRule ^stem/nipkow-disc-science-theme-park/?$ https://youtu.be/M9IGSpcI5nI [R=301,L]
+RewriteRule ^stem/parabolic-dishes-science-theme-park/?$ https://youtu.be/3cKoRywWPqI [R=301,L]
+RewriteRule ^stem/parabolic-reflector-science-theme-park/?$ https://youtu.be/Qa0PFFNrvS0 [R=301,L]
+RewriteRule ^stem/periodic-table-science-theme-park/?$ https://youtu.be/_dSa-rdbKxA [R=301,L]
+RewriteRule ^stem/persistence-of-vision-science-theme-park/?$ https://youtu.be/SgfPhOdO9FM [R=301,L]
+RewriteRule ^stem/pinhole-camera-science-theme-park/?$ https://youtu.be/OvRB34_0OkU [R=301,L]
+RewriteRule ^stem/plancks-law-science-theme-park/?$ https://youtu.be/eF56w5aOjdQ [R=301,L]
+RewriteRule ^stem/planetary-motion-science-theme-park/?$ https://youtu.be/AXGrF0-gbos [R=301,L]
+RewriteRule ^stem/play-with-magnet-science-theme-park/?$ https://youtu.be/iKVmRB7CnRA [R=301,L]
+RewriteRule ^stem/play-with-mirrors-science-theme-park/?$ https://youtu.be/3WOn2Naatf4 [R=302,L]
+RewriteRule ^stem/primary-and-secondary-colors-science-theme-park/?$ https://youtu.be/heK9Op0UHi8 [R=301,L]
+RewriteRule ^stem/principle-of-lever-science-theme-park/?$ https://youtu.be/7Y7o1UkUkC4 [R=301,L]
+RewriteRule ^stem/projectile-science-theme-park/?$ https://youtu.be/YJZWVrg5zWs [R=301,L]
+RewriteRule ^stem/pulley-and-pulley-blocks-science-theme-park/?$ https://youtu.be/2zAjBnDSTYo [R=301,L]
+RewriteRule ^stem/pythagoras-theorem-science-theme-park/?$ https://youtu.be/K0vQnZtRoNo [R=301,L]
+RewriteRule ^stem/rain-gauge-science-theme-park/?$ https://youtu.be/6khYFXJTWwA [R=301,L]
+RewriteRule ^stem/revolving-periscope-science-theme-park/?$ https://youtu.be/l10BL2gaEa8 [R=301,L]
+RewriteRule ^stem/ripple-tank-science-theme-park/?$ https://youtu.be/8f1W4mgllYM [R=301,L]
+RewriteRule ^stem/rolling-disc-science-theme-park/?$ https://youtu.be/0NtrDyFo32o [R=301,L]
+RewriteRule ^stem/second-order-lever-science-theme-park/?$ https://youtu.be/ybOX-OOSMT4 [R=301,L]
+RewriteRule ^stem/see-beck-siren-science-theme-park/?$ https://youtu.be/Iwnk35R44I4 [R=301,L]
+RewriteRule ^stem/see-saw-science-theme-park/?$ https://youtu.be/-f2AocNS1Do [R=302,L]
+RewriteRule ^stem/seesaw-science-theme-park/?$ https://youtu.be/-f2AocNS1Do [R=302,L]
+RewriteRule ^stem/simple-camera-science-theme-park/?$ https://youtu.be/yo_yuyhZBDY [R=301,L]
+RewriteRule ^stem/sine-wave-science-theme-park/?$ https://youtu.be/Xns6U5AVlAk [R=301,L]
+RewriteRule ^stem/single-point-view-science-theme-park/?$ https://youtu.be/fGUKBwXJxJ0 [R=301,L]
+RewriteRule ^stem/solar-powered-radio-science-theme-park/?$ https://youtu.be/QZuYf2EQ8NM [R=301,L]
+RewriteRule ^stem/solar-water-heater-science-theme-park/?$ https://youtu.be/LvXT-_ykOMc [R=301,L]
+RewriteRule ^stem/square-wheel-cycle-science-theme-park/?$ https://youtu.be/6GIztPIwcmM [R=301,L]
+RewriteRule ^stem/statue-speaker-science-theme-park/?$ https://youtu.be/MZy7M-j0hcY [R=301,L]
+RewriteRule ^stem/straight-bar-passing-parabola-science-theme-park/?$ https://youtu.be/CPFso7AxNIs [R=301,L]
+RewriteRule ^stem/sun-dial-science-theme-park/?$ https://youtu.be/XSORDRjW-7c [R=301,L]
+RewriteRule ^stem/swing-is-a-pendulum-science-theme-park/?$ https://youtu.be/Nf_469Kyj3I [R=301,L]
+RewriteRule ^stem/sympathetic-swing-science-theme-park/?$ https://youtu.be/NjlprGfABOE [R=301,L]
+RewriteRule ^stem/tarang-the-air-columns-science-theme-park/?$ https://youtu.be/dsxIkwHc6zc [R=301,L]
+RewriteRule ^stem/third-order-lever-science-theme-park/?$ https://youtu.be/EIwlsDTzncA [R=301,L]
+RewriteRule ^stem/types-of-gears-science-theme-park/?$ https://youtu.be/a7FBG2LfIYs [R=301,L]
+RewriteRule ^stem/variable-pendulum-science-theme-park/?$ https://youtu.be/pWHPT5mT6mk [R=301,L]
+RewriteRule ^stem/vortex-science-theme-park/?$ https://youtu.be/EWOgz9FvEwA [R=301,L]
+RewriteRule ^stem/wave-motion-science-theme-park/?$ https://youtu.be/4VlDrI0DcI8 [R=301,L]
+RewriteRule ^stem/wind-sock-science-theme-park/?$ https://youtu.be/7vJ-sjcrD4g [R=301,L]
+RewriteRule ^stem/world-time-globe-type-science-theme-park-11969/?$ https://youtu.be/wjDADgygpUg [R=301,L]
+RewriteRule ^stem/world-time-science-theme-park/?$ https://youtu.be/_D7rCzJYMpk [R=301,L]
+RewriteRule ^stem/worm-wheel-science-theme-park/?$ https://youtu.be/wAL8aQEHeec [R=301,L]
+
+# Force HTTPS (uncomment once the SSL certificate is active)
+# RewriteCond %{HTTPS} !=on
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+RewriteRule ^early-childhood-stem/?$ /student-programmes/ [R=301,L]
+RewriteRule ^amateur-scientist/?$ /parents/amateur-scientist/ [R=301,L]
+RewriteRule ^atl-innovation-labs/?$ /labs/atal-tinkering-lab/ [R=301,L]
+RewriteRule ^tinkering-atl-labs/?$ /labs/atal-tinkering-lab/ [R=301,L]
+RewriteRule ^robotics-coding-ai/?$ /labs/robotics-coding-ai/ [R=301,L]
+RewriteRule ^science-math-labs/?$ /labs/science-mathematics/ [R=301,L]
+RewriteRule ^science-mathematics-labs/?$ /labs/science-mathematics/ [R=301,L]
+RewriteRule ^stem-labs-infrastructure/?$ /labs/ [R=301,L]
+RewriteRule ^stem-education-solutions/?$ /schools-trusts/ [R=301,L]
+RewriteRule ^solutions/?$ /schools-trusts/ [R=301,L]
+RewriteRule ^school-transformation-programmes/?$ /school-transformation/ [R=301,L]
+RewriteRule ^government-aim/?$ /government-schools/ [R=301,L]
+RewriteRule ^government-school-programmes/?$ /government-schools/ [R=301,L]
+RewriteRule ^csr-ngos/?$ /corporate-institutional-partnerships/ [R=301,L]
+RewriteRule ^csr-stem-programmes/?$ /corporate-institutional-partnerships/ [R=301,L]
+RewriteRule ^teacher-training-capacity-building/?$ /teacher-training/ [R=301,L]
+RewriteRule ^stem-curriculum-learning-content/?$ /teaching-aids/ [R=301,L]
+RewriteRule ^student-stem-programmes/?$ /student-programmes/ [R=301,L]
+RewriteRule ^science-festivals/?$ /science-shows/ [R=301,L]
+RewriteRule ^science-stem-parks/?$ /science-parks/ [R=301,L]
+RewriteRule ^catalogue-oem/?$ /resellers-custom-manufacturing/ [R=301,L]
+RewriteRule ^case-studies/?$ /projects-case-studies/ [R=301,L]
+RewriteRule ^proof-impact/?$ /impact-reach/ [R=301,L]
+RewriteRule ^locations/?$ /our-presence/ [R=301,L]
+RewriteRule ^content/?$ /knowledge-centre/ [R=301,L]
+RewriteRule ^content-manager/?$ / [R=301,L]
+RewriteRule ^editor-login/?$ / [R=301,L]
+RewriteRule ^blog/planning-a-school-science-lab/?$ /labs/ [R=301,L]
+RewriteRule ^blog/questions-before-building-a-science-park/?$ /science-parks/ [R=301,L]
+RewriteRule ^blog/why-hands-on-science-learning/?$ /blog/ [R=301,L]
+RewriteRule ^blog/build-and-test-a-paper-helicopter/?$ /blog/ [R=301,L]
+RewriteRule ^blog/make-a-rainbow-with-water-and-a-mirror/?$ /blog/ [R=301,L]
+RewriteRule ^knowledge-centre/planning-a-school-science-lab/?$ /labs/ [R=301,L]
+RewriteRule ^knowledge-centre/questions-before-building-a-science-park/?$ /science-parks/ [R=301,L]
+RewriteRule ^knowledge-centre/why-hands-on-science-learning/?$ /blog/ [R=301,L]
+RewriteRule ^knowledge-centre/build-and-test-a-paper-helicopter/?$ /blog/ [R=301,L]
+RewriteRule ^knowledge-centre/make-a-rainbow-with-water-and-a-mirror/?$ /blog/ [R=301,L]
+
+# The admin files can't be opened directly, only through the private address below
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteRule ^cms/(admin/|admin-path\.php) - [R=404,L]
+RewriteRule ^\.site-offline$ - [R=404,L]
+
+# Content admin (private address, not linked anywhere)
+RewriteRule ^@@ADMIN@@$ @@ADMIN@@/ [R=301,L]
+RewriteRule ^@@ADMIN@@/$ cms/admin/index.php [L,QSA]
+RewriteRule ^@@ADMIN@@/(admin\.(?:css|js))$ cms/admin/$1 [L]
+
+# Website switched OFF from the admin: everyone except the admin sees the "back soon" page
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteCond %{DOCUMENT_ROOT}/.site-offline -f
+RewriteCond %{REQUEST_URI} !^/@@ADMIN@@(/|$)
+RewriteCond %{REQUEST_URI} !^/cms/(offline\.php|admin/)
+RewriteCond %{REQUEST_URI} !^/assets/
+RewriteRule ^ cms/offline.php [L]
+
+# Pages served from the admin content
+RewriteRule ^blog/?$ cms/view.php?page=blog [L,QSA]
+RewriteRule ^blog/([a-z0-9-]+)/?$ cms/view.php?page=post&slug=$1 [L,QSA]
+RewriteRule ^projects-case-studies/?$ cms/view.php?page=cases [L,QSA]
+RewriteRule ^projects-case-studies/([a-z0-9-]+)/?$ cms/view.php?page=case&slug=$1 [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+<FilesMatch "\.(css|js|webp|png|jpg|jpeg|svg|woff2)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+</IfModule>
