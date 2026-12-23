@@ -68,6 +68,8 @@ FAQ `<details><summary>` blocks automatically become FAQPage structured data; `.
 - Counters (1,450+ schools, 500+ labs, 2 million+ kits, 1.5 million+ beneficiaries) come from the client's brochure.
 - Keep every phone number: +91 97406 24497, +91 99006 16417, +91 81970 89425.
 - `/early-childhood-stem/` was removed on the client's request and redirects to `/student-programmes/`.
+- `tools/qr-redirects.json` holds the 101 science park QR addresses. They are printed on physical labels at the park, so never
+  remove or rename one. Both the A2 and Netlify builds include them.
 - "Science lectures & demonstrations" is now "Science shows & demonstrations".
 
 ## Parallel work

@@ -3,7 +3,7 @@
 // SITE_URL=https://gyanpro.com            -> canonical/og URLs (default gyanpro.com)
 import fs from 'node:fs';
 import path from 'node:path';
-import { SITE, NAV, FOOTER, REDIRECTS } from './tools/site.mjs';
+import { SITE, NAV, FOOTER, REDIRECTS, QR_REDIRECTS } from './tools/site.mjs';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const SRC = path.join(ROOT, 'src/pages');
@@ -150,7 +150,7 @@ fs.writeFileSync(path.join(OUT, 'search.json'), JSON.stringify(search));
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(p => !p.meta.noindex).sort((a, b) => a.route.localeCompare(b.route)).map(p => `<url><loc>${SITE_URL}${p.route}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), process.env.NOINDEX ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
-fs.writeFileSync(path.join(OUT, '_redirects'), REDIRECTS.map(([a, b]) => `${a} ${b} 301\n${a.replace(/\/$/, '')} ${b} 301`).join('\n') + '\n');
+fs.writeFileSync(path.join(OUT, '_redirects'), [...QR_REDIRECTS, ...REDIRECTS].map(([a, b, code = 301]) => `${a} ${b} ${code}\n${a.replace(/\/$/, '')} ${b} ${code}`).join('\n') + '\n');
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 const notFound = rebase(layout('/404/', { title: 'Page not found | GyanPro', description: 'This page could not be found.', noindex: true }, `<main><span id="start" tabindex="-1"></span><section class="wrap thanks"><img class="mascot" src="/assets/img/mascot/test-a-paper-plane.webp" alt="" width="210" height="210"><small>Error 404</small><h1>Oops! This experiment went off course.</h1><p class="lead">The page you’re looking for has moved or doesn’t exist. Try the search, or start again from the home page.</p><div class="actions"><a class="btn" href="/">Back to home</a> <a class="btn ghost" href="/contact/">Contact us</a></div></section></main>`));
 fs.writeFileSync(path.join(OUT, '404.html'), notFound);

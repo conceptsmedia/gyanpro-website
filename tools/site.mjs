@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 // Shared site data: navigation, footer, contact details.
 // Pages live in src/pages/<route>/index.html. Only edit this file for site-wide changes.
 
@@ -162,3 +163,7 @@ export const FOOTER = [
 export const REDIRECTS = [
   ['/early-childhood-stem/', '/student-programmes/'],
 ];
+
+// Printed QR codes at the science parks: [path, video, status]. The addresses are on physical labels, so never remove or rename one.
+export const QR_REDIRECTS = Object.entries(JSON.parse(fs.readFileSync(new URL('./qr-redirects.json', import.meta.url), 'utf8')))
+  .map(([from, [to, status]]) => [from, to, status]);
