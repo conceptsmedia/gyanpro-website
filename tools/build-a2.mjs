@@ -31,6 +31,12 @@ const copy = (from, to) => {
 const CMS = path.join(OUT, 'cms');
 copy(path.join(ROOT, 'server/cms'), CMS);
 
+// Private admin address: ADMIN_PATH=some-private-word node tools/build-a2.mjs (the default /admin/ is easy to guess).
+const ADMIN = process.env.ADMIN_PATH || 'admin';
+if (!/^[A-Za-z0-9_-]{3,64}$/.test(ADMIN) || ['cms', 'assets', 'blog', 'uploads'].includes(ADMIN)) throw new Error('ADMIN_PATH must be 3-64 letters, numbers, - or _');
+fs.writeFileSync(path.join(CMS, 'admin-path.php'), `<?php return '${ADMIN}';\n`);
+if (ADMIN === 'admin') console.warn('Warning: the admin is at /admin/. Set ADMIN_PATH to give it a private address.');
+
 // 3. Page shells for the PHP-rendered pages
 fs.mkdirSync(path.join(CMS, 'templates'), { recursive: true });
 fs.copyFileSync(path.join(OUT, '404.html'), path.join(CMS, 'templates/layout.html'));
@@ -103,10 +109,23 @@ RewriteBase /
 
 ${redirects}
 
-# Content admin
-RewriteRule ^admin$ admin/ [R=301,L]
-RewriteRule ^admin/$ cms/admin/index.php [L,QSA]
-RewriteRule ^admin/(admin\\.(?:css|js))$ cms/admin/$1 [L]
+# The admin files can't be opened directly, only through the private address below
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteRule ^cms/(admin/|admin-path\\.php) - [R=404,L]
+RewriteRule ^\\.site-offline$ - [R=404,L]
+
+# Content admin (private address, not linked anywhere)
+RewriteRule ^${ADMIN}$ ${ADMIN}/ [R=301,L]
+RewriteRule ^${ADMIN}/$ cms/admin/index.php [L,QSA]
+RewriteRule ^${ADMIN}/(admin\\.(?:css|js))$ cms/admin/$1 [L]
+
+# Website switched OFF from the admin: everyone except the admin sees the "back soon" page
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteCond %{DOCUMENT_ROOT}/.site-offline -f
+RewriteCond %{REQUEST_URI} !^/${ADMIN}(/|$)
+RewriteCond %{REQUEST_URI} !^/cms/(offline\\.php|admin/)
+RewriteCond %{REQUEST_URI} !^/assets/
+RewriteRule ^ cms/offline.php [L]
 
 # Pages served from the admin content
 RewriteRule ^blog/?$ cms/view.php?page=blog [L,QSA]
@@ -126,7 +145,7 @@ fs.writeFileSync(path.join(CMS, '.htaccess'), `# Only the public entry points ma
 <FilesMatch "\\.(json|md|html|bak|tmp)$">
 Require all denied
 </FilesMatch>
-<FilesMatch "^(lib|config)\\.php$">
+<FilesMatch "^(lib|config|admin-path)\\.php$">
 Require all denied
 </FilesMatch>
 `);

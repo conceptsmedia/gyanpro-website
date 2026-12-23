@@ -7,11 +7,20 @@ No database is needed: content is stored as JSON files.
 ## Build and upload
 
 ```bash
-node tools/build-a2.mjs     # creates dist-a2/
+ADMIN_PATH=<private-word> node tools/build-a2.mjs     # creates dist-a2/
 ```
 
 Upload the **contents** of `dist-a2/` into `public_html/` (cPanel File Manager or FTP). Include the hidden
-`.htaccess` files. Then open `https://<domain>/admin/`.
+`.htaccess` files. Then open `https://<domain>/<private-word>/`.
+
+### Private admin address
+
+The admin is not linked from the website, is marked `noindex` for search engines, and lives at a private address
+set with `ADMIN_PATH` when the package is built (for example `/gp-desk-7k2m/`). `/admin/` and the files under
+`/cms/admin/` return “not found”, so the login page can only be reached by people who know the address.
+The address is not stored in this public repo; Concepts Media keeps it with the login details and gives it
+to the GyanPro team. Use the same `ADMIN_PATH` on every rebuild, or the address changes. Without `ADMIN_PATH`
+the admin falls back to `/admin/`.
 
 - Content is saved outside the web root in `~/gyanpro-cms-data/` (next to `public_html`), so uploading a new
   build never overwrites posts. If that folder cannot be created, it falls back to `public_html/cms/data/`
@@ -26,6 +35,16 @@ Change it after the first sign-in under **Account** (it is then stored hashed in
 Five wrong passwords lock that address out for 15 minutes. Sessions end after 4 hours idle.
 
 To reset a forgotten password, delete `~/gyanpro-cms-data/auth.json`; the temporary login in `cms/config.php` works again.
+
+## Switching the whole website off and on
+
+The admin dashboard has a **Website is ON / OFF** panel. Switching it off shows every visitor a simple
+“We’ll be back soon” page (HTTP 503, so search engines treat it as temporary) with a message the team can edit.
+The admin itself keeps working, so the site can be switched back on at any time. Nothing is deleted.
+
+How it works: the switch creates an empty `public_html/.site-offline` file, and a rule in `.htaccess` sends all
+requests except the admin to `cms/offline.php` while that file exists. If the admin is ever unreachable,
+deleting `.site-offline` in cPanel File Manager brings the site back.
 
 ## What the admin controls
 

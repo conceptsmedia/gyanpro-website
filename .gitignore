@@ -4,3 +4,4 @@ node_modules/
 dist-a2/
 server/cms/data/
 gyanpro-cms-data/
+server/cms/admin-path.php
