@@ -4,31 +4,6 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 AddDefaultCharset UTF-8
 
-<IfModule mod_rewrite.c>
-RewriteEngine On
-RewriteBase /
-
-# Pages and files that exist are always served as they are
-RewriteCond %{REQUEST_FILENAME} -f [OR]
-RewriteCond %{REQUEST_FILENAME} -d
-RewriteRule ^ - [L]
-
-# Old page addresses
-RewriteRule ^solutions(?:/(.*))?$ /stem-education-solutions/$1 [R=301,L]
-RewriteRule ^science-stem-parks(?:/(.*))?$ /science-parks/$1 [R=301,L]
-RewriteRule ^tinkering-atl-labs(?:/(.*))?$ /atl-innovation-labs/$1 [R=301,L]
-RewriteRule ^science-math-labs(?:/(.*))?$ /science-mathematics-labs/$1 [R=301,L]
-RewriteRule ^government-aim(?:/(.*))?$ /government-school-programmes/$1 [R=301,L]
-RewriteRule ^csr-ngos(?:/(.*))?$ /corporate-institutional-partnerships/$1 [R=301,L]
-RewriteRule ^csr-stem-programmes(?:/(.*))?$ /corporate-institutional-partnerships/$1 [R=301,L]
-RewriteRule ^schools-trusts(?:/(.*))?$ /stem-education-solutions/$1 [R=301,L]
-RewriteRule ^science-festivals(?:/(.*))?$ /student-stem-programmes/$1 [R=301,L]
-RewriteRule ^catalogue-oem(?:/(.*))?$ /resellers-custom-manufacturing/$1 [R=301,L]
-RewriteRule ^case-studies(?:/(.*))?$ /projects-case-studies/$1 [R=301,L]
-RewriteRule ^proof-impact(?:/(.*))?$ /impact-reach/$1 [R=301,L]
-RewriteRule ^blog(?:/(.*))?$ /knowledge-centre/$1 [R=301,L]
-</IfModule>
-
 <IfModule mod_headers.c>
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set X-Content-Type-Options "nosniff"
